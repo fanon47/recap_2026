@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080223" />
+  <title>2026 ИТОГИ — FULL FOCUS · Санкт-Петербург &amp; Махачкала</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter+Tight:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      /* Official FULL FOCUS Design Tokens (fullfocusclub.ru) */
+      --stage-bg: #050117;
+      --slide-bg: #080223;
+      --slide-surface: rgba(102, 50, 250, 0.08);
+      --slide-elev: #13083b;
+      --ink-primary: #f2f2f7;
+      --ink-secondary: #a59ec9;
+      --ink-muted: #6e6791;
+      --border-subtle: rgba(124, 82, 255, 0.22);
+      --border-strong: rgba(0, 255, 182, 0.32);
+
+      /* Signature FULL FOCUS Electric Purple + Neon Mint Palette */
+      --accent-purple: #6632fa;
+      --accent-mint: #00ffb6;
+      --accent-grad: linear-gradient(135deg, #6632fa 0%, #00ffb6 100%);
+      --accent-text: #00ffb6;
+      --purple-rgb: 102, 50, 250;
+      --mint-rgb: 0, 255, 182;
+
+      --font-brand: 'Audiowide', 'Inter Tight', sans-serif;
+      --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --chamfer-sm: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      --chamfer-xs: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--stage-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent-mint);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .mono {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .grad-text {
+      background: linear-gradient(95deg, #a882ff 0%, #00ffb6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Signature FULL FOCUS Diagonal Slash Bar (////) */
+    .ff-slashes {
+      height: 5px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          -58deg,
+          rgba(255, 255, 255, 0) 0px,
+          rgba(255, 255, 255, 0) 4px,
+          #080223 4px,
+          #080223 7px
+        ),
+        linear-gradient(90deg, #6632fa 0%, #6632fa 42%, #00ffb6 100%);
+      opacity: 0.9;
+    }
+
+    /* Clean Client-Only Header */
+    .client-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(8, 2, 35, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+    }
+
+    .client-bar-inner {
+      max-width: 1680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-tag-word {
+      font-family: var(--font-brand);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: var(--accent-mint);
+      box-shadow: 0 0 12px rgba(var(--mint-rgb), 0.9);
+      flex-shrink: 0;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      height: 34px;
+      padding: 0 14px;
+      border: 1px solid rgba(124, 82, 255, 0.42);
+      border-radius: 6px;
+      background-color: rgba(102, 50, 250, 0.14);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease, transform 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      background-color: rgba(102, 50, 250, 0.28);
+      border-color: rgba(0, 255, 182, 0.55);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--accent-mint);
+      border-color: transparent;
+      border-radius: 0;
+      clip-path: var(--chamfer-sm);
+      color: #080223;
+      font-weight: 800;
+      box-shadow: 0 6px 22px -4px rgba(var(--mint-rgb), 0.45);
+    }
+
+    .ctrl-btn.primary:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Main Presentation Stage */
+    .presentation-stage {
+      min-height: calc(100dvh - 59px);
+      padding: 32px 24px 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background:
+        radial-gradient(820px 380px at 22% 0%, rgba(var(--purple-rgb), 0.22), transparent 72%),
+        radial-gradient(760px 360px at 78% 0%, rgba(var(--mint-rgb), 0.11), transparent 72%),
+        var(--stage-bg);
+    }
+
+    .stage-meta {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stage-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .stage-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* 5 Slides In A Row — fits cleanly on 1280px+ screens */
+    .slides-strip {
+      width: 100%;
+      max-width: 1680px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(102, 50, 250, 0.4) transparent;
+    }
+
+    .slide-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .slide-col-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0 2px;
+    }
+
+    .slide-col-num {
+      color: var(--accent-mint);
+      font-weight: 700;
+    }
+
+    /* 9:16 Vertical Story Card */
+    .story-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      background-color: var(--slide-bg);
+      border: 1px solid rgba(124, 82, 255, 0.24);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px;
+      isolation: isolate;
+      box-shadow:
+        0 26px 64px rgba(2, 0, 14, 0.85),
+        0 0 0 1px rgba(8, 2, 35, 0.92);
+    }
+
+    /* Fine cyber micro-grid */
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(130, 92, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130, 92, 255, 0.055) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.92), transparent 88%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.92), transparent 88%);
+    }
+
+    /* Analog film grain overlay */
+    .story-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0.11;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* FULL FOCUS Diffused Mesh Light Pools (#6632fa + #00ffb6) */
+    .glow-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow-cover-a {
+      position: absolute; width: 122%; height: 52%; left: -24%; bottom: -22%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--purple-rgb), 0.72) 0%, rgba(var(--purple-rgb), 0.18) 48%, transparent 74%);
+      filter: blur(42px);
+    }
+
+    .glow-cover-b {
+      position: absolute; width: 108%; height: 44%; right: -28%; bottom: -20%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--mint-rgb), 0.34) 0%, rgba(var(--mint-rgb), 0.08) 48%, transparent 74%);
+      filter: blur(44px);
+    }
+
+    .glow-peak {
+      position: absolute; width: 100%; height: 40%; left: -14%; bottom: 4%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--purple-rgb), 0.44) 0%, rgba(var(--mint-rgb), 0.14) 48%, transparent 74%);
+      filter: blur(40px);
+    }
+
+    .glow-games {
+      position: absolute; width: 96%; height: 38%; right: -24%; top: -10%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--purple-rgb), 0.45) 0%, rgba(var(--mint-rgb), 0.1) 54%, transparent 74%);
+      filter: blur(44px);
+    }
+
+    .glow-rig-a {
+      position: absolute; width: 82%; height: 34%; left: 2%; top: 34%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--purple-rgb), 0.52) 0%, transparent 72%);
+      filter: blur(36px);
+    }
+
+    .glow-rig-b {
+      position: absolute; width: 76%; height: 30%; right: 2%; top: 40%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--mint-rgb), 0.28) 0%, transparent 72%);
+      filter: blur(38px);
+    }
+
+    .glow-poster-a {
+      position: absolute; width: 104%; height: 44%; left: -14%; top: 22%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--purple-rgb), 0.56) 0%, transparent 72%);
+      filter: blur(46px);
+    }
+
+    .glow-poster-b {
+      position: absolute; width: 96%; height: 40%; right: -16%; top: 34%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--mint-rgb), 0.3) 0%, transparent 72%);
+      filter: blur(46px);
+    }
+
+    .story-inner {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Corner reticles */
+    .reticle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      opacity: 0.55;
+      z-index: 12;
+    }
+
+    .reticle.tl { top: 10px; left: 10px; border-top: 1.5px solid #8a5eff; border-left: 1.5px solid #8a5eff; }
+    .reticle.tr { top: 10px; right: 10px; border-top: 1.5px solid #00ffb6; border-right: 1.5px solid #00ffb6; }
+    .reticle.bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid #8a5eff; border-left: 1.5px solid #8a5eff; }
+    .reticle.br { bottom: 10px; right: 10px; border-bottom: 1.5px solid #00ffb6; border-right: 1.5px solid #00ffb6; }
+
+    .story-top { display: flex; flex-direction: column; gap: 11px; }
+
+    .story-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .story-bars span { height: 2px; border-radius: 2px; background-color: rgba(242, 242, 247, 0.16); }
+    .story-bars span.done { background-color: rgba(242, 242, 247, 0.85); }
+    .story-bars span.now { background: var(--accent-grad); }
+
+    .club-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .club-mark-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    /* Branded FULL FOCUS Geometric "F" Emblem */
+    .club-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 0;
+      clip-path: var(--chamfer-xs);
+      background: linear-gradient(145deg, rgba(var(--purple-rgb), 0.92), rgba(74, 28, 210, 0.96));
+      color: #ffffff;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(var(--purple-rgb), 0.45);
+    }
+
+    .club-icon svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .club-name-sm {
+      font-family: var(--font-brand);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slide-code {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* SLIDE 1: COVER */
+    .cover-center { margin: auto 0; display: flex; flex-direction: column; gap: 13px; padding: 10px 0; }
+    .cover-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-mint);
+    }
+    .cover-eyebrow-bars {
+      display: inline-block; width: 22px; height: 6px;
+      background:
+        repeating-linear-gradient(-58deg, transparent 0 3px, #080223 3px 5px),
+        linear-gradient(90deg, #6632fa, #00ffb6);
+      flex-shrink: 0;
+    }
+    .cover-hero { display: flex; flex-direction: column; line-height: 0.88; letter-spacing: -0.045em; }
+    .cover-hero-year { font-size: clamp(64px, 5.2vw, 84px); font-weight: 900; color: var(--ink-primary); }
+    .cover-hero-word { font-size: clamp(44px, 3.6vw, 58px); font-weight: 800; color: var(--ink-primary); }
+    .cover-sub { font-size: 12.5px; line-height: 1.45; color: var(--ink-secondary); max-width: 228px; margin-top: 4px; }
+    .cover-foot { display: flex; flex-direction: column; gap: 11px; }
+
+    .nick-pill {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px;
+      background-color: rgba(13, 6, 48, 0.78);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(102, 50, 250, 0.42);
+      border-left: 2px solid var(--accent-mint);
+      border-radius: 6px;
+    }
+    .nick-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .nick-dot {
+      width: 6px; height: 6px; border-radius: 1.5px;
+      transform: rotate(45deg);
+      background: var(--accent-mint);
+      box-shadow: 0 0 10px rgba(var(--mint-rgb), 0.95);
+      flex-shrink: 0;
+    }
+    .nick-text { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink-primary); }
+    .nick-tag { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    /* SLIDE 2: HOURS */
+    .hours-main { margin: auto 0; display: flex; flex-direction: column; gap: 18px; }
+    .hours-hero { display: flex; flex-direction: column; gap: 5px; }
+    .hours-num { font-size: clamp(64px, 5.4vw, 86px); font-weight: 900; line-height: 0.86; letter-spacing: -0.05em; color: var(--ink-primary); }
+    .hours-word { font-size: clamp(22px, 1.8vw, 28px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    .hours-caption { font-size: 12.5px; line-height: 1.42; color: var(--ink-secondary); margin-top: 6px; }
+
+    .histo-box {
+      padding: 13px 11px 11px; border-radius: 10px;
+      background-color: rgba(19, 8, 59, 0.56); border: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .histo-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); }
+    .histo-peak-tag { color: var(--accent-mint); font-weight: 700; }
+    .histo-bars { height: 78px; display: grid; grid-template-columns: repeat(24, 1fr); align-items: end; gap: 2px; }
+    .histo-bar { border-radius: 1.5px 1.5px 0 0; background-color: rgba(165, 158, 201, 0.18); }
+    .histo-bar.night {
+      background: linear-gradient(180deg, #00ffb6 0%, #6632fa 100%);
+      box-shadow: 0 0 10px rgba(var(--mint-rgb), 0.35);
+    }
+    .histo-axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 8.5px; color: var(--ink-muted); }
+
+    .slide-foot-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 10px; border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    .slide-foot-accent { color: var(--accent-mint); font-weight: 700; }
+
+    /* SLIDE 3: TOP GAMES + PS5 LOUNGE */
+    .games-main { margin: auto 0; display: flex; flex-direction: column; gap: 13px; }
+    .slide-h2 { font-size: clamp(22px, 1.8vw, 27px); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; color: var(--ink-primary); }
+    .game-cards { display: flex; flex-direction: column; gap: 9px; }
+
+    .game-card {
+      display: grid; grid-template-columns: 18px 38px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+      padding: 10px 10px; border-radius: 10px;
+      background-color: rgba(19, 8, 59, 0.58);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+    }
+    .game-card.top-one {
+      border-color: rgba(var(--mint-rgb), 0.48);
+      background: linear-gradient(95deg, rgba(var(--purple-rgb), 0.24), rgba(var(--mint-rgb), 0.09) 55%, rgba(19, 8, 59, 0.5) 95%);
+    }
+    .game-idx { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--ink-muted); }
+    .game-card.top-one .game-idx { color: var(--accent-mint); }
+
+    .cover-slot {
+      width: 38px; height: 48px; border-radius: 6px;
+      border: 1px solid rgba(124, 82, 255, 0.3);
+      background: linear-gradient(150deg, #1c0d52 0%, #0a0328 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .game-card.top-one .cover-slot {
+      border-color: rgba(var(--mint-rgb), 0.55);
+      background: linear-gradient(145deg, rgba(var(--purple-rgb), 0.55), rgba(var(--mint-rgb), 0.22) 60%, #0b0429 100%);
+    }
+    .cover-slot-abbr { font-size: 10.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-primary); }
+    .cover-slot-sub { font-family: var(--font-mono); font-size: 6.5px; letter-spacing: 0.06em; color: var(--ink-muted); }
+
+    .game-info { min-width: 0; }
+    .game-name { font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .game-meta { font-family: var(--font-mono); font-size: 8.5px; color: var(--ink-secondary); margin-top: 3px; }
+    .game-hrs { text-align: right; flex-shrink: 0; }
+    .game-hrs-val { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink-primary); line-height: 1; }
+    .game-card.top-one .game-hrs-val { color: var(--accent-mint); }
+    .game-hrs-unit { font-family: var(--font-mono); font-size: 7.5px; color: var(--ink-muted); margin-top: 3px; }
+
+    /* SLIDE 4: FAVORITE SEAT — REAL FULL FOCUS FLAGSHIP HARDWARE */
+    .seat-main { margin: auto 0; display: flex; flex-direction: column; gap: 12px; }
+    .seat-badge-head { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+    .zone-tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      clip-path: var(--chamfer-xs);
+      background: linear-gradient(90deg, rgba(var(--purple-rgb), 0.42), rgba(var(--mint-rgb), 0.2));
+      border-left: 2px solid var(--accent-mint);
+      color: #dffef4; font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .seat-huge { font-size: clamp(44px, 3.8vw, 56px); font-weight: 900; line-height: 0.9; letter-spacing: -0.045em; color: var(--ink-primary); }
+    .seat-spec-mono { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.06em; color: var(--ink-secondary); line-height: 1.4; }
+
+    .rig-box {
+      height: 136px; border-radius: 10px; border: 1px solid var(--border-subtle);
+      background-color: rgba(19, 8, 59, 0.42); display: grid; place-items: center; overflow: hidden;
+    }
+    .rig-svg { width: 204px; height: 114px; }
+    .seat-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fact-cell { padding: 10px; border-radius: 8px; background-color: rgba(19, 8, 59, 0.56); border: 1px solid var(--border-subtle); }
+    .fact-cell-k { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+    .fact-cell-v { font-size: 16px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink-primary); margin-top: 4px; }
+
+    /* SLIDE 5: SHAREABLE POSTER */
+    .poster-main { margin: auto 0; display: flex; flex-direction: column; gap: 13px; }
+    .poster-archetype { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .poster-kicker { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-mint); }
+    .poster-title { font-size: clamp(28px, 2.4vw, 36px); font-weight: 900; line-height: 0.94; letter-spacing: -0.04em; color: var(--ink-primary); text-transform: uppercase; }
+    .poster-nick { margin-top: 2px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--ink-secondary); }
+
+    .poster-grid {
+      display: grid; grid-template-columns: 1fr 1fr; border-radius: 12px;
+      border: 1px solid rgba(102, 50, 250, 0.45);
+      background-color: rgba(13, 6, 48, 0.8);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); overflow: hidden;
+    }
+    .p-cell { padding: 13px 12px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .p-cell:nth-child(2n) { border-right: 0; }
+    .p-cell:nth-child(n+3) { border-bottom: 0; }
+    .p-val { font-size: clamp(20px, 1.6vw, 24px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--ink-primary); }
+    .p-lbl { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .poster-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 11px; border-top: 1px solid rgba(124, 82, 255, 0.28); }
+    .poster-club-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .poster-club-name { font-family: var(--font-brand); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-primary); }
+    .poster-city { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted); }
+
+    /* Single-Story Mode (default on mobile) */
+    .slides-strip.single-mode { display: flex; justify-content: center; overflow: visible; }
+    .slides-strip.single-mode .slide-column { display: none; width: 370px; min-width: 300px; max-width: 92vw; }
+    .slides-strip.single-mode .slide-column.active-single { display: flex; }
+
+    .single-nav { display: none; align-items: center; justify-content: center; gap: 12px; }
+    .single-nav.visible { display: flex; }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px);
+      padding: 10px 18px; clip-path: var(--chamfer-sm); background: var(--accent-mint); color: #080223;
+      font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; z-index: 60;
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+    }
+    .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1180px) {
+      .slides-strip:not(.single-mode) {
+        grid-template-columns: repeat(5, 268px);
+        overflow-x: auto;
+      }
+      .slides-strip:not(.single-mode) .slide-column { min-width: 268px; }
+    }
+
+    @media (max-width: 720px) {
+      .client-bar { padding: 10px 14px; }
+      .presentation-stage { padding: 18px 14px 36px; gap: 16px; }
+      .stage-meta { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="client-bar">
+    <div class="client-bar-inner">
+      <div class="brand-tag">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span><span class="brand-tag-word" translate="no">FULL FOCUS</span> · ИТОГИ ГОДА 2026</span>
+      </div>
+
+      <div class="bar-actions">
+        <button type="button" class="ctrl-btn" id="viewModeBtn" aria-pressed="false">Режим сторис</button>
+        <button type="button" class="ctrl-btn primary" id="downloadPosterBtn">Скачать PNG 9:16</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="presentation-stage">
+    <div class="stage-meta">
+      <div>
+        <h1 class="stage-title">FULL FOCUS · Персональные итоги 2026 года для гостей</h1>
+        <p class="stage-sub">Санкт-Петербург (7 клубов) &amp; Махачкала · Формат 9:16 для Telegram Mini App / веб-ссылки</p>
+      </div>
+      <div class="stage-sub">ДЕМО-ПРИМЕР НА БАЗЕ ВЫГРУЗКИ LANGAME</div>
+    </div>
+
+    <section class="slides-strip" id="slidesStrip" aria-label="5 связанных слайдов итогов года для FULL FOCUS">
+
+      <!-- SLIDE 01: COVER -->
+      <div class="slide-column active-single" data-col="0">
+        <div class="slide-col-label">
+          <span class="slide-col-num">01</span>
+          <span>Обложка</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true">
+            <div class="glow-cover-a"></div>
+            <div class="glow-cover-b"></div>
+          </div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="now"></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="club-head">
+                <div class="club-mark-wrap">
+                  <div class="club-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <polygon points="4,3 20.5,3 20.5,6.2 17.5,9.2 9.8,9.2 9.8,18.2 6.8,21 4,21" fill="#ffffff" />
+                      <polygon points="11.6,11.2 17.4,11.2 17.4,14.8 15.2,17 11.6,17" fill="#00ffb6" />
+                    </svg>
+                  </div>
+                  <span class="club-name-sm" translate="no">FULL FOCUS</span>
+                </div>
+                <span class="slide-code tabular">01/05</span>
+              </div>
+            </div>
+
+            <div class="cover-center">
+              <div class="cover-eyebrow">
+                <span class="cover-eyebrow-bars" aria-hidden="true"></span>
+                <span>CYBER CLUB · 24/7</span>
+              </div>
+              <div class="cover-hero">
+                <span class="cover-hero-year tabular">2026</span>
+                <span class="cover-hero-word">ИТОГИ</span>
+              </div>
+              <p class="cover-sub">Твой год в Full Focus: часы в залах, ночные катки, любимая зона и топовый сетап.</p>
+            </div>
+
+            <div class="cover-foot">
+              <div class="nick-pill">
+                <div class="nick-left">
+                  <span class="nick-dot" aria-hidden="true"></span>
+                  <span class="nick-text" translate="no">danya_spb</span>
+                </div>
+                <span class="nick-tag">PLAYER ID</span>
+              </div>
+              <div class="slide-foot-line">
+                <span>САНКТ-ПЕТЕРБУРГ</span>
+                <span class="slide-foot-accent">8 КЛУБОВ СЕТИ</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SLIDE 02: HOURS -->
+      <div class="slide-column" data-col="1">
+        <div class="slide-col-label">
+          <span class="slide-col-num">02</span>
+          <span>Часы в клубе</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true"><div class="glow-peak"></div></div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="done"></span><span class="now"></span><span></span><span></span><span></span>
+              </div>
+              <div class="club-head">
+                <div class="club-mark-wrap">
+                  <div class="club-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <polygon points="4,3 20.5,3 20.5,6.2 17.5,9.2 9.8,9.2 9.8,18.2 6.8,21 4,21" fill="#ffffff" />
+                      <polygon points="11.6,11.2 17.4,11.2 17.4,14.8 15.2,17 11.6,17" fill="#00ffb6" />
+                    </svg>
+                  </div>
+                  <span class="club-name-sm" translate="no">FULL FOCUS</span>
+                </div>
+                <span class="slide-code tabular">02/05</span>
+              </div>
+            </div>
+
+            <div class="hours-main">
+              <div class="hours-hero">
+                <span class="mono" style="font-size:9px;color:var(--ink-secondary);">ВРЕМЯ ЗА МОНИТОРОМ</span>
+                <div class="hours-num tabular">462</div>
+                <div class="hours-word grad-text">ЧАСА</div>
+                <p class="hours-caption">19,2 полных суток в игре за 94 визита. Выше, чем у 98% гостей Full Focus.</p>
+              </div>
+
+              <div class="histo-box">
+                <div class="histo-head">
+                  <span>АКТИВНОСТЬ ПО СУТКАМ</span>
+                  <span class="histo-peak-tag tabular">ПИК 23:00–05:00</span>
+                </div>
+                <div class="histo-bars" id="histoBars" aria-label="Гистограмма активности по 24 часам суток"></div>
+                <div class="histo-axis tabular" aria-hidden="true">
+                  <span>00</span><span>06</span><span>12</span><span>18</span><span>23</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-foot-line">
+              <span>РЕЙТИНГ FULL FOCUS</span>
+              <span class="slide-foot-accent tabular">TOP 2%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SLIDE 03: TOP GAMES + PS5 LOUNGE -->
+      <div class="slide-column" data-col="2">
+        <div class="slide-col-label">
+          <span class="slide-col-num">03</span>
+          <span>Топ игр и зон</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true"><div class="glow-games"></div></div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="done"></span><span class="done"></span><span class="now"></span><span></span><span></span>
+              </div>
+              <div class="club-head">
+                <div class="club-mark-wrap">
+                  <div class="club-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <polygon points="4,3 20.5,3 20.5,6.2 17.5,9.2 9.8,9.2 9.8,18.2 6.8,21 4,21" fill="#ffffff" />
+                      <polygon points="11.6,11.2 17.4,11.2 17.4,14.8 15.2,17 11.6,17" fill="#00ffb6" />
+                    </svg>
+                  </div>
+                  <span class="club-name-sm" translate="no">FULL FOCUS</span>
+                </div>
+                <span class="slide-code tabular">03/05</span>
+              </div>
+            </div>
+
+            <div class="games-main">
+              <div>
+                <span class="mono" style="font-size:9px;color:var(--accent-mint);">ТОП ДИСЦИПЛИН</span>
+                <h2 class="slide-h2" style="margin-top:6px;">Твои главные игры года</h2>
+              </div>
+
+              <div class="game-cards">
+                <div class="game-card top-one">
+                  <span class="game-idx tabular">01</span>
+                  <div class="cover-slot" aria-hidden="true">
+                    <span class="cover-slot-abbr" translate="no">CS2</span>
+                    <span class="cover-slot-sub">FPS</span>
+                  </div>
+                  <div class="game-info">
+                    <div class="game-name" translate="no">Counter-Strike 2</div>
+                    <div class="game-meta tabular">54% ВРЕМЕНИ</div>
+                  </div>
+                  <div class="game-hrs">
+                    <div class="game-hrs-val tabular">250</div>
+                    <div class="game-hrs-unit">ЧАСОВ</div>
+                  </div>
+                </div>
+
+                <div class="game-card">
+                  <span class="game-idx tabular">02</span>
+                  <div class="cover-slot" aria-hidden="true">
+                    <span class="cover-slot-abbr" translate="no">D2</span>
+                    <span class="cover-slot-sub">MOBA</span>
+                  </div>
+                  <div class="game-info">
+                    <div class="game-name" translate="no">Dota 2</div>
+                    <div class="game-meta tabular">31% ВРЕМЕНИ</div>
+                  </div>
+                  <div class="game-hrs">
+                    <div class="game-hrs-val tabular">143</div>
+                    <div class="game-hrs-unit">ЧАСА</div>
+                  </div>
+                </div>
+
+                <div class="game-card">
+                  <span class="game-idx tabular">03</span>
+                  <div class="cover-slot" aria-hidden="true">
+                    <span class="cover-slot-abbr" translate="no">FC26</span>
+                    <span class="cover-slot-sub">PS5</span>
+                  </div>
+                  <div class="game-info">
+                    <div class="game-name" translate="no">EA Sports FC 26</div>
+                    <div class="game-meta tabular">PS5 LOUNGE · 15%</div>
+                  </div>
+                  <div class="game-hrs">
+                    <div class="game-hrs-val tabular">69</div>
+                    <div class="game-hrs-unit">ЧАСОВ</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-foot-line">
+              <span>ОСНОВНОЙ КЛУБ</span>
+              <span class="slide-foot-accent">ВАСИЛЕОСТРОВСКАЯ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SLIDE 04: FAVORITE SEAT WITH REAL FULL FOCUS FLAGSHIP HARDWARE -->
+      <div class="slide-column" data-col="3">
+        <div class="slide-col-label">
+          <span class="slide-col-num">04</span>
+          <span>Любимое место</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true">
+            <div class="glow-rig-a"></div>
+            <div class="glow-rig-b"></div>
+          </div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span><span></span>
+              </div>
+              <div class="club-head">
+                <div class="club-mark-wrap">
+                  <div class="club-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <polygon points="4,3 20.5,3 20.5,6.2 17.5,9.2 9.8,9.2 9.8,18.2 6.8,21 4,21" fill="#ffffff" />
+                      <polygon points="11.6,11.2 17.4,11.2 17.4,14.8 15.2,17 11.6,17" fill="#00ffb6" />
+                    </svg>
+                  </div>
+                  <span class="club-name-sm" translate="no">FULL FOCUS</span>
+                </div>
+                <span class="slide-code tabular">04/05</span>
+              </div>
+            </div>
+
+            <div class="seat-main">
+              <div class="seat-badge-head">
+                <span class="zone-tag">SOLO ROOM · ВАСИЛЕОСТРОВСКАЯ</span>
+                <div class="seat-huge tabular" translate="no">ПК #07</div>
+                <div class="seat-spec-mono" translate="no">RTX 5080 · OLED 480 HZ · 7800X3D</div>
+              </div>
+
+              <div class="rig-box" aria-hidden="true">
+                <svg class="rig-svg" viewBox="0 0 220 120" fill="none">
+                  <defs>
+                    <linearGradient id="neonFF" x1="0" y1="0" x2="220" y2="120" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#6632fa" />
+                      <stop offset="100%" stop-color="#00ffb6" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 18H20M16 14V22" stroke="rgba(102,50,250,0.65)" stroke-width="1.2" />
+                  <path d="M200 18H208M204 14V22" stroke="rgba(0,255,182,0.55)" stroke-width="1.2" />
+                  <rect x="44" y="16" width="132" height="62" rx="4" stroke="#f2f2f7" stroke-width="1.35" fill="rgba(8,2,35,0.7)" />
+                  <rect x="50" y="22" width="120" height="50" rx="2" stroke="url(#neonFF)" stroke-opacity="0.85" stroke-width="1.15" />
+                  <!-- Focus crosshair inside OLED monitor -->
+                  <circle cx="110" cy="47" r="10.5" stroke="url(#neonFF)" stroke-width="1.35" />
+                  <circle cx="110" cy="47" r="2.2" fill="#00ffb6" />
+                  <path d="M110 30V39M110 55V64M93 47H102M118 47H127" stroke="url(#neonFF)" stroke-width="1.25" />
+                  <path d="M102 78L98 92H122L118 78" stroke="rgba(242,242,247,0.65)" stroke-width="1.2" />
+                  <line x1="82" y1="92" x2="138" y2="92" stroke="rgba(242,242,247,0.65)" stroke-width="1.3" stroke-linecap="round" />
+                  <line x1="18" y1="96" x2="202" y2="96" stroke="rgba(124,82,255,0.28)" stroke-width="1" />
+                  <rect x="64" y="101" width="66" height="9" rx="2" stroke="rgba(242,242,247,0.78)" stroke-width="1.15" />
+                  <rect x="142" y="100" width="14" height="11" rx="5" stroke="url(#neonFF)" stroke-width="1.35" />
+                </svg>
+              </div>
+
+              <div class="seat-facts">
+                <div class="fact-cell">
+                  <div class="fact-cell-k">МАКС. СЕССИЯ</div>
+                  <div class="fact-cell-v tabular">12 ч 15 м</div>
+                </div>
+                <div class="fact-cell">
+                  <div class="fact-cell-k">ЛЮБИМЫЙ ДЕНЬ</div>
+                  <div class="fact-cell-v">Суббота</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-foot-line">
+              <span translate="no">SUPERLIGHT 2 · HYPERX</span>
+              <span class="slide-foot-accent tabular">61 ВИЗИТ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SLIDE 05: SHAREABLE POSTER -->
+      <div class="slide-column" data-col="4">
+        <div class="slide-col-label">
+          <span class="slide-col-num">05</span>
+          <span>Карточка для шеринга</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true">
+            <div class="glow-poster-a"></div>
+            <div class="glow-poster-b"></div>
+          </div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span>
+              </div>
+              <div class="club-head">
+                <span class="slide-code">ИТОГИ ГОДА 2026</span>
+                <span class="slide-code tabular">05/05</span>
+              </div>
+            </div>
+
+            <div class="poster-main">
+              <div class="poster-archetype">
+                <span class="poster-kicker">ЗВАНИЕ ГОДА</span>
+                <h2 class="poster-title">НОЧНОЙ<br />ФОКУС</h2>
+                <span class="poster-nick" translate="no">@danya_spb</span>
+              </div>
+
+              <div class="ff-slashes" aria-hidden="true"></div>
+
+              <div class="poster-grid">
+                <div class="p-cell">
+                  <span class="p-val grad-text tabular">462 Ч</span>
+                  <span class="p-lbl">В FULL FOCUS</span>
+                </div>
+                <div class="p-cell">
+                  <span class="p-val" translate="no">CS2</span>
+                  <span class="p-lbl">ГЛАВНАЯ ИГРА</span>
+                </div>
+                <div class="p-cell">
+                  <span class="p-val tabular" translate="no">ПК #07</span>
+                  <span class="p-lbl" translate="no">RTX 5080</span>
+                </div>
+                <div class="p-cell">
+                  <span class="p-val grad-text tabular">TOP 2%</span>
+                  <span class="p-lbl">РЕЙТИНГ СЕТИ</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="poster-footer">
+              <div class="poster-club-brand">
+                <div class="club-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <polygon points="4,3 20.5,3 20.5,6.2 17.5,9.2 9.8,9.2 9.8,18.2 6.8,21 4,21" fill="#ffffff" />
+                    <polygon points="11.6,11.2 17.4,11.2 17.4,14.8 15.2,17 11.6,17" fill="#00ffb6" />
+                  </svg>
+                </div>
+                <span class="poster-club-name" translate="no">FULL FOCUS</span>
+              </div>
+              <span class="poster-city">СПБ · 8 КЛУБОВ</span>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="single-nav" id="singleNav" aria-label="Навигация по слайдам">
+      <button type="button" class="ctrl-btn" id="prevSingleBtn">Назад</button>
+      <span class="mono" style="font-size:11px;color:var(--ink-secondary);" id="singleCounter">01 / 05</span>
+      <button type="button" class="ctrl-btn primary" id="nextSingleBtn">Дальше</button>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const HOURS_24 = [
+        92, 98, 100, 94, 78, 56, 20, 10, 8, 9, 13, 16,
+        19, 23, 27, 32, 37, 42, 49, 55, 62, 70, 78, 90
+      ];
+
+      const histoBars = document.getElementById('histoBars');
+      HOURS_24.forEach((v, hr) => {
+        const bar = document.createElement('div');
+        bar.className = 'histo-bar' + ((hr >= 0 && hr <= 5) || hr === 23 ? ' night' : '');
+        bar.style.height = `${Math.max(10, v)}%`;
+        histoBars.appendChild(bar);
+      });
+
+      const slidesStrip = document.getElementById('slidesStrip');
+      const cols = Array.from(document.querySelectorAll('.slide-column'));
+      const singleNav = document.getElementById('singleNav');
+      const singleCounter = document.getElementById('singleCounter');
+      const viewModeBtn = document.getElementById('viewModeBtn');
+      const toastEl = document.getElementById('toast');
+
+      const state = {
+        singleMode: window.innerWidth <= 640,
+        singleIdx: 0
+      };
+
+      function notify(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('visible');
+        clearTimeout(notify._t);
+        notify._t = setTimeout(() => toastEl.classList.remove('visible'), 2200);
+      }
+
+      function updateView() {
+        slidesStrip.classList.toggle('single-mode', state.singleMode);
+        singleNav.classList.toggle('visible', state.singleMode);
+        viewModeBtn.setAttribute('aria-pressed', String(state.singleMode));
+        viewModeBtn.textContent = state.singleMode ? 'Все 5 в ряд' : 'Режим сторис';
+        cols.forEach((c, i) => c.classList.toggle('active-single', i === state.singleIdx));
+        singleCounter.textContent = `0${state.singleIdx + 1} / 05`;
+      }
+
+      viewModeBtn.addEventListener('click', () => {
+        state.singleMode = !state.singleMode;
+        updateView();
+      });
+
+      document.getElementById('prevSingleBtn').addEventListener('click', () => {
+        state.singleIdx = (state.singleIdx + 4) % 5;
+        updateView();
+      });
+
+      document.getElementById('nextSingleBtn').addEventListener('click', () => {
+        state.singleIdx = (state.singleIdx + 1) % 5;
+        updateView();
+      });
+
+      // Tap story card in single mode to advance
+      cols.forEach(col => {
+        col.querySelector('.story-card').addEventListener('click', (e) => {
+          if (!state.singleMode) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+          state.singleIdx = relX < 0.3 ? (state.singleIdx + 4) % 5 : (state.singleIdx + 1) % 5;
+          updateView();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!state.singleMode) return;
+        if (e.key === 'ArrowRight') { state.singleIdx = (state.singleIdx + 1) % 5; updateView(); }
+        if (e.key === 'ArrowLeft') { state.singleIdx = (state.singleIdx + 4) % 5; updateView(); }
+      });
+
+      // Export 1080x1920 FULL FOCUS Poster PNG
+      document.getElementById('downloadPosterBtn').addEventListener('click', () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+
+        // Deep Memory background (#080223)
+        ctx.fillStyle = '#080223';
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Micro-grid
+        ctx.strokeStyle = 'rgba(130, 92, 255, 0.055)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= 1080; x += 72) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
+        for (let y = 0; y <= 1920; y += 72) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+
+        // Dual Purple (#6632fa) + Neon Mint (#00ffb6) Halos
+        const h1 = ctx.createRadialGradient(340, 780, 40, 340, 780, 580);
+        h1.addColorStop(0, 'rgba(102, 50, 250, 0.56)');
+        h1.addColorStop(1, 'rgba(8, 2, 35, 0)');
+        ctx.fillStyle = h1;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        const h2 = ctx.createRadialGradient(760, 980, 40, 760, 980, 540);
+        h2.addColorStop(0, 'rgba(0, 255, 182, 0.28)');
+        h2.addColorStop(1, 'rgba(8, 2, 35, 0)');
+        ctx.fillStyle = h2;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Corner brackets
+        const m = 64, len = 34;
+        ctx.strokeStyle = '#8a5eff';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
+        ctx.moveTo(m, 1920 - m - len); ctx.lineTo(m, 1920 - m); ctx.lineTo(m + len, 1920 - m);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#00ffb6';
+        ctx.beginPath();
+        ctx.moveTo(1080 - m - len, m); ctx.lineTo(1080 - m, m); ctx.lineTo(1080 - m, m + len);
+        ctx.moveTo(1080 - m - len, 1920 - m); ctx.lineTo(1080 - m, 1920 - m); ctx.lineTo(1080 - m, 1920 - m - len);
+        ctx.stroke();
+
+        ctx.fillStyle = '#6e6791';
+        ctx.font = '500 28px "JetBrains Mono", monospace';
+        ctx.fillText('ИТОГИ ГОДА 2026', 96, 152);
+        ctx.textAlign = 'right';
+        ctx.fillText('05/05', 984, 152);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#00ffb6';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('ЗВАНИЕ ГОДА', 540, 464);
+
+        ctx.fillStyle = '#f2f2f7';
+        ctx.font = '900 126px "Inter Tight", sans-serif';
+        ctx.fillText('НОЧНОЙ', 540, 600);
+        ctx.fillText('ФОКУС', 540, 722);
+
+        ctx.fillStyle = '#a59ec9';
+        ctx.font = '500 36px "JetBrains Mono", monospace';
+        ctx.fillText('@danya_spb', 540, 800);
+
+        // Signature FULL FOCUS diagonal slash bar (////)
+        const sx = 96, sy = 858, sw = 888, sh = 16;
+        const slashGrad = ctx.createLinearGradient(sx, sy, sx + sw, sy);
+        slashGrad.addColorStop(0, '#6632fa');
+        slashGrad.addColorStop(0.45, '#6632fa');
+        slashGrad.addColorStop(1, '#00ffb6');
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx, sy, sw, sh);
+        ctx.clip();
+        ctx.fillStyle = slashGrad;
+        for (let x = sx - 24; x < sx + sw + 24; x += 28) {
+          ctx.beginPath();
+          ctx.moveTo(x, sy + sh);
+          ctx.lineTo(x + 12, sy);
+          ctx.lineTo(x + 26, sy);
+          ctx.lineTo(x + 14, sy + sh);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 2x2 Stat Grid
+        const gx = 96, gy = 928, gw = 888, gh = 540;
+        ctx.fillStyle = 'rgba(13, 6, 48, 0.82)';
+        ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 32); ctx.fill();
+        ctx.strokeStyle = 'rgba(102, 50, 250, 0.48)'; ctx.lineWidth = 2.5; ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(124, 82, 255, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(gx + gw / 2, gy); ctx.lineTo(gx + gw / 2, gy + gh);
+        ctx.moveTo(gx, gy + gh / 2); ctx.lineTo(gx + gw, gy + gh / 2);
+        ctx.stroke();
+
+        const gradAccent = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+        gradAccent.addColorStop(0, '#a882ff');
+        gradAccent.addColorStop(1, '#00ffb6');
+
+        const cells = [
+          ['462 Ч', 'В FULL FOCUS', true],
+          ['CS2', 'ГЛАВНАЯ ИГРА', false],
+          ['ПК #07', 'RTX 5080', false],
+          ['TOP 2%', 'РЕЙТИНГ СЕТИ', true]
+        ];
+        ctx.textAlign = 'left';
+        cells.forEach(([val, lbl, isAcc], idx) => {
+          const x = gx + 54 + (idx % 2) * (gw / 2);
+          const y = gy + 138 + Math.floor(idx / 2) * (gh / 2);
+          ctx.fillStyle = isAcc ? gradAccent : '#f2f2f7';
+          ctx.font = '800 84px "Inter Tight", sans-serif';
+          ctx.fillText(val, x, y);
+          ctx.fillStyle = '#a59ec9';
+          ctx.font = '500 26px "JetBrains Mono", monospace';
+          ctx.fillText(lbl, x, y + 54);
+        });
+
+        // Footer divider
+        ctx.strokeStyle = 'rgba(124, 82, 255, 0.3)';
+        ctx.beginPath(); ctx.moveTo(96, 1736); ctx.lineTo(984, 1736); ctx.stroke();
+
+        // Branded F Emblem in footer
+        const fx = 96, fy = 1768, fs = 60;
+        ctx.fillStyle = '#6632fa';
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(fx + fs - 12, fy);
+        ctx.lineTo(fx + fs, fy + 12);
+        ctx.lineTo(fx + fs, fy + fs);
+        ctx.lineTo(fx + 12, fy + fs);
+        ctx.lineTo(fx, fy + fs - 12);
+        ctx.closePath();
+        ctx.fill();
+
+        const sc = fs / 24;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(fx + 4 * sc, fy + 3 * sc);
+        ctx.lineTo(fx + 20.5 * sc, fy + 3 * sc);
+        ctx.lineTo(fx + 20.5 * sc, fy + 6.2 * sc);
+        ctx.lineTo(fx + 17.5 * sc, fy + 9.2 * sc);
+        ctx.lineTo(fx + 9.8 * sc, fy + 9.2 * sc);
+        ctx.lineTo(fx + 9.8 * sc, fy + 18.2 * sc);
+        ctx.lineTo(fx + 6.8 * sc, fy + 21 * sc);
+        ctx.lineTo(fx + 4 * sc, fy + 21 * sc);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#00ffb6';
+        ctx.beginPath();
+        ctx.moveTo(fx + 11.6 * sc, fy + 11.2 * sc);
+        ctx.lineTo(fx + 17.4 * sc, fy + 11.2 * sc);
+        ctx.lineTo(fx + 17.4 * sc, fy + 14.8 * sc);
+        ctx.lineTo(fx + 15.2 * sc, fy + 17 * sc);
+        ctx.lineTo(fx + 11.6 * sc, fy + 17 * sc);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#f2f2f7';
+        ctx.font = '400 40px "Audiowide", "Inter Tight", sans-serif';
+        ctx.fillText('FULL FOCUS', 176, 1812);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#6e6791';
+        ctx.font = '500 28px "JetBrains Mono", monospace';
+        ctx.fillText('СПБ · 8 КЛУБОВ', 984, 1810);
+
+        const a = document.createElement('a');
+        a.download = 'itogi-2026-full-focus.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        notify('Постер FULL FOCUS (1080×1920) сохранён');
+      });
+
+      updateView();
+    })();
+  </script>
+</body>
+</html>
