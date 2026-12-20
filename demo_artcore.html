@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a061d" />
+  <title>2026 ИТОГИ — ARTCORE · Казань &amp; Царёво</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      /* ARTCORE Dark Base + Pink → Purple Gradient Palette */
+      --stage-bg: #050312;
+      --slide-bg: #09061c;
+      --slide-surface: rgba(134, 70, 255, 0.08);
+      --slide-elev: #150d34;
+      --ink-primary: #f7f5ff;
+      --ink-secondary: #b7add4;
+      --ink-muted: #786d99;
+      --border-subtle: rgba(162, 104, 255, 0.22);
+      --border-strong: rgba(255, 71, 200, 0.36);
+
+      /* Signature Pink → Purple Neon Gradient */
+      --accent-pink: #ff3ec8;
+      --accent-purple: #8445ff;
+      --accent-grad: linear-gradient(135deg, #ff3ec8 0%, #8445ff 100%);
+      --accent-grad-soft: linear-gradient(95deg, #ff70d8 0%, #a578ff 100%);
+      --accent-text: #ff70d8;
+      --pink-rgb: 255, 62, 200;
+      --purple-rgb: 132, 69, 255;
+
+      --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --chamfer-sm: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      --chamfer-xs: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--stage-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent-pink);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .mono {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .grad-text {
+      background: var(--accent-grad-soft);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Authentic ARTCORE Wordmark Mask/SVG helpers */
+    .ac-wordmark-svg {
+      height: 15px;
+      width: auto;
+      display: block;
+    }
+
+    .ac-wordmark-svg.sm {
+      height: 11px;
+    }
+
+    .ac-wordmark-svg.poster {
+      height: 13px;
+    }
+
+    /* Diagonal Slash Bar (Pink → Purple) */
+    .ac-slashes {
+      height: 5px;
+      width: 100%;
+      background:
+        repeating-linear-gradient(
+          -58deg,
+          rgba(255, 255, 255, 0) 0px,
+          rgba(255, 255, 255, 0) 4px,
+          #09061c 4px,
+          #09061c 7px
+        ),
+        linear-gradient(90deg, #ff3ec8 0%, #c03fff 52%, #8445ff 100%);
+      opacity: 0.92;
+    }
+
+    /* Clean Client-Only Header */
+    .client-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(9, 6, 28, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+    }
+
+    .client-bar-inner {
+      max-width: 1680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: var(--accent-grad);
+      box-shadow: 0 0 12px rgba(var(--pink-rgb), 0.85);
+      flex-shrink: 0;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      height: 34px;
+      padding: 0 14px;
+      border: 1px solid rgba(162, 104, 255, 0.42);
+      border-radius: 6px;
+      background-color: rgba(132, 69, 255, 0.14);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, filter 0.16s ease, transform 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      background-color: rgba(132, 69, 255, 0.28);
+      border-color: rgba(255, 62, 200, 0.58);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--accent-grad);
+      border-color: transparent;
+      border-radius: 0;
+      clip-path: var(--chamfer-sm);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 6px 22px -4px rgba(var(--pink-rgb), 0.48);
+    }
+
+    .ctrl-btn.primary:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Main Presentation Stage */
+    .presentation-stage {
+      min-height: calc(100dvh - 59px);
+      padding: 32px 24px 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background:
+        radial-gradient(820px 380px at 22% 0%, rgba(var(--pink-rgb), 0.18), transparent 72%),
+        radial-gradient(760px 360px at 78% 0%, rgba(var(--purple-rgb), 0.2), transparent 72%),
+        var(--stage-bg);
+    }
+
+    .stage-meta {
+      width: 100%;
+      max-width: 1680px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stage-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .stage-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* 5 Slides In A Row — fits cleanly on 1280px+ screens */
+    .slides-strip {
+      width: 100%;
+      max-width: 1680px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 62, 200, 0.35) transparent;
+    }
+
+    .slide-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .slide-col-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0 2px;
+    }
+
+    .slide-col-num {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    /* 9:16 Vertical Story Card */
+    .story-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      background-color: var(--slide-bg);
+      border: 1px solid rgba(176, 110, 255, 0.24);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px;
+      isolation: isolate;
+      box-shadow:
+        0 26px 64px rgba(3, 0, 16, 0.85),
+        0 0 0 1px rgba(9, 6, 28, 0.92);
+    }
+
+    /* Fine cyber micro-grid */
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(196, 108, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196, 108, 255, 0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.92), transparent 88%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.92), transparent 88%);
+    }
+
+    /* Analog film grain overlay */
+    .story-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0.11;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* Diffused Pink → Purple Light Pools */
+    .glow-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow-cover-a {
+      position: absolute; width: 122%; height: 52%; left: -24%; bottom: -22%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--pink-rgb), 0.56) 0%, rgba(var(--pink-rgb), 0.15) 48%, transparent 74%);
+      filter: blur(42px);
+    }
+
+    .glow-cover-b {
+      position: absolute; width: 112%; height: 48%; right: -26%; bottom: -18%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--purple-rgb), 0.62) 0%, rgba(var(--purple-rgb), 0.16) 48%, transparent 74%);
+      filter: blur(44px);
+    }
+
+    .glow-peak {
+      position: absolute; width: 100%; height: 40%; left: -14%; bottom: 4%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--pink-rgb), 0.36) 0%, rgba(var(--purple-rgb), 0.22) 48%, transparent 74%);
+      filter: blur(40px);
+    }
+
+    .glow-games {
+      position: absolute; width: 98%; height: 38%; right: -24%; top: -10%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--pink-rgb), 0.36) 0%, rgba(var(--purple-rgb), 0.18) 54%, transparent 74%);
+      filter: blur(44px);
+    }
+
+    .glow-rig-a {
+      position: absolute; width: 82%; height: 34%; left: 2%; top: 34%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--pink-rgb), 0.42) 0%, transparent 72%);
+      filter: blur(36px);
+    }
+
+    .glow-rig-b {
+      position: absolute; width: 78%; height: 32%; right: 2%; top: 40%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--purple-rgb), 0.48) 0%, transparent 72%);
+      filter: blur(38px);
+    }
+
+    .glow-poster-a {
+      position: absolute; width: 104%; height: 44%; left: -14%; top: 22%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--pink-rgb), 0.46) 0%, transparent 72%);
+      filter: blur(46px);
+    }
+
+    .glow-poster-b {
+      position: absolute; width: 98%; height: 42%; right: -16%; top: 34%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--purple-rgb), 0.54) 0%, transparent 72%);
+      filter: blur(46px);
+    }
+
+    .story-inner {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Corner reticles */
+    .reticle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      opacity: 0.55;
+      z-index: 12;
+    }
+
+    .reticle.tl { top: 10px; left: 10px; border-top: 1.5px solid #ff5cd2; border-left: 1.5px solid #ff5cd2; }
+    .reticle.tr { top: 10px; right: 10px; border-top: 1.5px solid #9d6aff; border-right: 1.5px solid #9d6aff; }
+    .reticle.bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid #ff5cd2; border-left: 1.5px solid #ff5cd2; }
+    .reticle.br { bottom: 10px; right: 10px; border-bottom: 1.5px solid #9d6aff; border-right: 1.5px solid #9d6aff; }
+
+    .story-top { display: flex; flex-direction: column; gap: 11px; }
+
+    .story-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .story-bars span { height: 2px; border-radius: 2px; background-color: rgba(247, 245, 255, 0.16); }
+    .story-bars span.done { background-color: rgba(247, 245, 255, 0.85); }
+    .story-bars span.now { background: var(--accent-grad); }
+
+    .club-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .club-mark-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    /* Branded ARTCORE "A" Emblem Badge */
+    .club-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 0;
+      clip-path: var(--chamfer-xs);
+      background: var(--accent-grad);
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(var(--pink-rgb), 0.4);
+    }
+
+    .club-icon svg {
+      width: 14px;
+      height: 12px;
+      display: block;
+    }
+
+    .slide-code {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* SLIDE 1: COVER */
+    .cover-center { margin: auto 0; display: flex; flex-direction: column; gap: 13px; padding: 10px 0; }
+    .cover-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent-text);
+    }
+    .cover-eyebrow-bars {
+      display: inline-block; width: 22px; height: 6px;
+      background:
+        repeating-linear-gradient(-58deg, transparent 0 3px, #09061c 3px 5px),
+        linear-gradient(90deg, #ff3ec8, #8445ff);
+      flex-shrink: 0;
+    }
+    .cover-hero { display: flex; flex-direction: column; line-height: 0.88; letter-spacing: -0.045em; }
+    .cover-hero-year { font-size: clamp(64px, 5.2vw, 84px); font-weight: 900; color: var(--ink-primary); }
+    .cover-hero-word { font-size: clamp(44px, 3.6vw, 58px); font-weight: 800; color: var(--ink-primary); }
+    .cover-sub { font-size: 12.5px; line-height: 1.45; color: var(--ink-secondary); max-width: 228px; margin-top: 4px; }
+    .cover-foot { display: flex; flex-direction: column; gap: 11px; }
+
+    .nick-pill {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px;
+      background-color: rgba(18, 10, 44, 0.8);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(162, 104, 255, 0.36);
+      border-left: 2px solid var(--accent-pink);
+      border-radius: 6px;
+    }
+    .nick-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .nick-dot {
+      width: 6px; height: 6px; border-radius: 1.5px;
+      transform: rotate(45deg);
+      background: var(--accent-grad);
+      box-shadow: 0 0 10px rgba(var(--pink-rgb), 0.95);
+      flex-shrink: 0;
+    }
+    .nick-text { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink-primary); }
+    .nick-tag { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    /* SLIDE 2: HOURS */
+    .hours-main { margin: auto 0; display: flex; flex-direction: column; gap: 18px; }
+    .hours-hero { display: flex; flex-direction: column; gap: 5px; }
+    .hours-num { font-size: clamp(64px, 5.4vw, 86px); font-weight: 900; line-height: 0.86; letter-spacing: -0.05em; color: var(--ink-primary); }
+    .hours-word { font-size: clamp(22px, 1.8vw, 28px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    .hours-caption { font-size: 12.5px; line-height: 1.42; color: var(--ink-secondary); margin-top: 6px; }
+
+    .histo-box {
+      padding: 13px 11px 11px; border-radius: 10px;
+      background-color: rgba(21, 13, 52, 0.58); border: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .histo-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); }
+    .histo-peak-tag { color: var(--accent-text); font-weight: 700; }
+    .histo-bars { height: 78px; display: grid; grid-template-columns: repeat(24, 1fr); align-items: end; gap: 2px; }
+    .histo-bar { border-radius: 1.5px 1.5px 0 0; background-color: rgba(183, 173, 212, 0.18); }
+    .histo-bar.night {
+      background: linear-gradient(180deg, #ff3ec8 0%, #8445ff 100%);
+      box-shadow: 0 0 10px rgba(var(--pink-rgb), 0.36);
+    }
+    .histo-axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 8.5px; color: var(--ink-muted); }
+
+    .slide-foot-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 10px; border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    .slide-foot-accent { color: var(--accent-text); font-weight: 700; }
+
+    /* SLIDE 3: TOP GAMES + MOZA SIMRACING */
+    .games-main { margin: auto 0; display: flex; flex-direction: column; gap: 13px; }
+    .slide-h2 { font-size: clamp(22px, 1.8vw, 27px); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; color: var(--ink-primary); }
+    .game-cards { display: flex; flex-direction: column; gap: 9px; }
+
+    .game-card {
+      display: grid; grid-template-columns: 18px 38px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+      padding: 10px 10px; border-radius: 10px;
+      background-color: rgba(21, 13, 52, 0.6);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+    }
+    .game-card.top-one {
+      border-color: rgba(var(--pink-rgb), 0.5);
+      background: linear-gradient(95deg, rgba(var(--pink-rgb), 0.16), rgba(var(--purple-rgb), 0.18) 55%, rgba(21, 13, 52, 0.52) 95%);
+    }
+    .game-idx { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--ink-muted); }
+    .game-card.top-one .game-idx { color: var(--accent-text); }
+
+    .cover-slot {
+      width: 38px; height: 48px; border-radius: 6px;
+      border: 1px solid rgba(162, 104, 255, 0.3);
+      background: linear-gradient(150deg, #211052 0%, #0d0626 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .game-card.top-one .cover-slot {
+      border-color: rgba(var(--pink-rgb), 0.6);
+      background: linear-gradient(145deg, rgba(var(--pink-rgb), 0.45), rgba(var(--purple-rgb), 0.38) 60%, #10062e 100%);
+    }
+    .cover-slot-abbr { font-size: 10.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-primary); }
+    .cover-slot-sub { font-family: var(--font-mono); font-size: 6.5px; letter-spacing: 0.06em; color: var(--ink-muted); }
+
+    .game-info { min-width: 0; }
+    .game-name { font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .game-meta { font-family: var(--font-mono); font-size: 8.5px; color: var(--ink-secondary); margin-top: 3px; }
+    .game-hrs { text-align: right; flex-shrink: 0; }
+    .game-hrs-val { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink-primary); line-height: 1; }
+    .game-card.top-one .game-hrs-val { color: var(--accent-text); }
+    .game-hrs-unit { font-family: var(--font-mono); font-size: 7.5px; color: var(--ink-muted); margin-top: 3px; }
+
+    /* SLIDE 4: FAVORITE SEAT — REAL ARTCORE МАГЕЛЛАН HARDWARE */
+    .seat-main { margin: auto 0; display: flex; flex-direction: column; gap: 12px; }
+    .seat-badge-head { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+    .zone-tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      clip-path: var(--chamfer-xs);
+      background: linear-gradient(90deg, rgba(var(--pink-rgb), 0.34), rgba(var(--purple-rgb), 0.34));
+      border-left: 2px solid var(--accent-pink);
+      color: #ffe8f8; font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .seat-huge { font-size: clamp(44px, 3.8vw, 56px); font-weight: 900; line-height: 0.9; letter-spacing: -0.045em; color: var(--ink-primary); }
+    .seat-spec-mono { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.06em; color: var(--ink-secondary); line-height: 1.4; }
+
+    .rig-box {
+      height: 136px; border-radius: 10px; border: 1px solid var(--border-subtle);
+      background-color: rgba(21, 13, 52, 0.44); display: grid; place-items: center; overflow: hidden;
+    }
+    .rig-svg { width: 204px; height: 114px; }
+    .seat-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fact-cell { padding: 10px; border-radius: 8px; background-color: rgba(21, 13, 52, 0.58); border: 1px solid var(--border-subtle); }
+    .fact-cell-k { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+    .fact-cell-v { font-size: 16px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink-primary); margin-top: 4px; }
+
+    /* SLIDE 5: SHAREABLE POSTER */
+    .poster-main { margin: auto 0; display: flex; flex-direction: column; gap: 13px; }
+    .poster-archetype { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .poster-kicker { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+    .poster-title { font-size: clamp(28px, 2.4vw, 36px); font-weight: 900; line-height: 0.94; letter-spacing: -0.04em; color: var(--ink-primary); text-transform: uppercase; }
+    .poster-nick { margin-top: 2px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--ink-secondary); }
+
+    .poster-grid {
+      display: grid; grid-template-columns: 1fr 1fr; border-radius: 12px;
+      border: 1px solid rgba(255, 62, 200, 0.34);
+      background-color: rgba(14, 8, 38, 0.82);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); overflow: hidden;
+    }
+    .p-cell { padding: 13px 12px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .p-cell:nth-child(2n) { border-right: 0; }
+    .p-cell:nth-child(n+3) { border-bottom: 0; }
+    .p-val { font-size: clamp(20px, 1.6vw, 24px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--ink-primary); }
+    .p-lbl { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-secondary); }
+
+    .poster-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 11px; border-top: 1px solid rgba(162, 104, 255, 0.28); }
+    .poster-club-brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .poster-city { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); flex-shrink: 0; }
+
+    /* Single-Story Mode (default on mobile) */
+    .slides-strip.single-mode { display: flex; justify-content: center; overflow: visible; }
+    .slides-strip.single-mode .slide-column { display: none; width: 370px; min-width: 300px; max-width: 92vw; }
+    .slides-strip.single-mode .slide-column.active-single { display: flex; }
+
+    .single-nav { display: none; align-items: center; justify-content: center; gap: 12px; }
+    .single-nav.visible { display: flex; }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(12px);
+      padding: 10px 18px; clip-path: var(--chamfer-sm); background: var(--accent-grad); color: #ffffff;
+      font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; z-index: 60;
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+    }
+    .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1180px) {
+      .slides-strip:not(.single-mode) {
+        grid-template-columns: repeat(5, 268px);
+        overflow-x: auto;
+      }
+      .slides-strip:not(.single-mode) .slide-column { min-width: 268px; }
+    }
+
+    @media (max-width: 720px) {
+      .client-bar { padding: 10px 14px; }
+      .presentation-stage { padding: 18px 14px 36px; gap: 16px; }
+      .stage-meta { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden SVG Sprite: Authentic ARTCORE logo mark & wordmark from artcore.gg -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="acGrad" x1="0" y1="0" x2="196" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#ff3ec8" />
+        <stop offset="55%" stop-color="#c340ff" />
+        <stop offset="100%" stop-color="#8445ff" />
+      </linearGradient>
+      <linearGradient id="acMarkP0" x1="31.6542" y1="0.00131886" x2="31.6542" y2="49.6123" gradientUnits="userSpaceOnUse">
+        <stop offset="0.46" stop-color="#ffffff" />
+        <stop offset="0.66" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="acMarkP1" x1="5.57351" y1="54.4779" x2="35.1153" y2="36.7236" gradientUnits="userSpaceOnUse">
+        <stop offset="0.67" stop-color="#ffffff" />
+        <stop offset="0.99" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+
+      <!-- Standalone triangular "A" emblem from artcore.gg/brand/mark.svg -->
+      <symbol id="ac-mark" viewBox="0 0 58 50">
+        <path d="M57.0833 40.5778L34.4635 3.08023C33.9353 2.17004 33.1375 1.37222 32.1262 0.810376C29.1259 -0.852686 25.2717 0.124925 23.5299 3.00157L5.38232 33.0828H19.9004L28.9686 18.0478L46.206 46.612C47.9477 49.4887 51.7908 50.4663 54.791 48.8032C57.7913 47.1402 58.8251 43.4545 57.0833 40.5778Z" fill="url(#acMarkP0)" />
+        <path d="M6.30391 37.5663C2.82046 37.5663 0 40.2632 0 43.5893C0 46.9155 2.82046 49.6235 6.30391 49.6235H42.8688L35.4637 37.5663H6.30391Z" fill="url(#acMarkP1)" />
+        <path d="M29.0362 18.3639L23.5975 3.31764C25.3393 0.440996 29.1823 -0.536616 32.1825 1.12645C33.1939 1.68829 33.9804 2.47488 34.5198 3.3963L57.1509 40.8939C58.8927 43.7705 57.8701 47.445 54.8586 49.1193C51.8584 50.7824 48.0041 49.8047 46.2736 46.9281L29.0362 18.3639Z" fill="#ffffff" />
+      </symbol>
+
+      <!-- Full ARTCORE wordmark from artcore.gg/brand/wordmark.svg -->
+      <symbol id="ac-wordmark" viewBox="0 0 196 31">
+        <path d="M33.8081 24.5109L20.4113 2.30268C20.0985 1.76362 19.626 1.2911 19.027 0.958344C17.2501 -0.0266154 14.9674 0.552381 13.9358 2.25609L3.18781 20.0719H11.7862L17.1569 11.1673L27.3659 28.0847C28.3974 29.7884 30.6735 30.3674 32.4504 29.3824C34.2273 28.3975 34.8396 26.2146 33.8081 24.5109Z" />
+        <path d="M3.73353 22.7273C1.67044 22.7273 0 24.3245 0 26.2944C0 28.2643 1.67044 29.8682 3.73353 29.8682H25.3893L21.0036 22.7273H3.73353Z" />
+        <path d="M17.1969 11.3545L13.9758 2.44323C15.0073 0.739515 17.2834 0.160518 19.0603 1.14548C19.6593 1.47823 20.1251 1.94409 20.4446 2.48981L33.848 24.698C34.8795 26.4017 34.2739 28.5779 32.4904 29.5695C30.7134 30.5545 28.4307 29.9755 27.4058 28.2718L17.1969 11.3545Z" />
+        <path d="M61.4202 7.64675C59.3571 7.64675 57.6867 6.04952 57.6867 4.07295C57.6867 2.09637 59.3571 0.505798 61.4202 0.505798H80.4273C82.4904 0.505798 84.1608 2.10303 84.1608 4.07295C84.1608 6.04287 82.4904 7.64675 80.4273 7.64675H61.4202Z" />
+        <path d="M67.1902 4.0796C67.1902 2.10968 68.8606 0.512451 70.9237 0.512451C72.9868 0.512451 74.6573 2.10968 74.6573 4.0796V26.3011C74.6573 28.271 72.9868 29.8749 70.9237 29.8749C68.8606 29.8749 67.1902 28.2777 67.1902 26.3011V4.0796Z" />
+        <path d="M177.066 7.64675C175.003 7.64675 173.333 6.04952 173.333 4.07295C173.333 2.09637 175.003 0.505798 177.066 0.505798H192.087C194.15 0.505798 195.821 2.10303 195.821 4.07295C195.821 6.04287 194.15 7.64675 192.087 7.64675H177.066Z" />
+        <path d="M177.066 29.8682C175.003 29.8682 173.333 28.271 173.333 26.2944C173.333 24.3178 175.003 22.7273 177.066 22.7273H192.087C194.15 22.7273 195.821 24.3245 195.821 26.2944C195.821 28.2643 194.15 29.8682 192.087 29.8682H177.066Z" />
+        <path d="M177.066 18.7608C175.003 18.7608 173.333 17.1636 173.333 15.187C173.333 13.2105 175.003 11.6132 177.066 11.6132H192.087C194.15 11.6132 195.821 13.2105 195.821 15.187C195.821 17.1636 194.15 18.7608 192.087 18.7608H177.066Z" />
+        <path d="M173.333 4.0796C173.333 2.10968 175.003 0.512451 177.066 0.512451C179.13 0.512451 180.8 2.10968 180.8 4.0796V26.3011C180.8 28.271 179.13 29.8749 177.066 29.8749C175.003 29.8749 173.333 28.2777 173.333 26.3011V4.0796Z" />
+        <path d="M44.3232 18.9405C43.2916 17.2301 43.9039 15.0473 45.6875 14.0623C47.4711 13.0773 49.7538 13.663 50.7853 15.3667L56.3024 24.5109C57.334 26.2212 56.7217 28.4041 54.9381 29.3891C53.1545 30.374 50.8718 29.7884 49.8403 28.0847L44.3232 18.9405Z" />
+        <path d="M32.3306 7.57355C30.3141 7.57355 28.677 6.00959 28.677 4.07961C28.677 2.14962 30.3141 0.585663 32.3306 0.585663H46.4528C46.5393 0.585663 46.6192 0.585663 46.6991 0.592318C48.4094 0.592318 50.0666 1.01825 51.524 1.78359H51.5373C53.1013 2.60217 54.439 3.82006 55.384 5.34408C56.329 6.86811 56.8015 8.57847 56.8015 10.2822C56.8015 11.9859 56.329 13.6896 55.384 15.2203C54.439 16.7443 53.1013 17.9622 51.5373 18.7808C51.4575 18.8274 51.371 18.8673 51.2844 18.9006C49.8137 19.626 48.1565 19.9987 46.4528 19.9654V19.9787H38.5598C36.5433 19.9787 34.9062 18.4148 34.9062 16.4848C34.9062 14.5548 36.5433 12.9908 38.5598 12.9908H46.4528V13.0041H46.566C47.0385 13.0174 47.4977 12.9243 47.9103 12.7379C47.9502 12.718 47.9902 12.6913 48.0301 12.6714C48.4693 12.4385 48.842 12.099 49.1082 11.6798C49.3678 11.2605 49.5009 10.7813 49.5009 10.2955C49.5009 9.80967 49.3678 9.33051 49.1082 8.91123C48.8487 8.4853 48.4693 8.14589 48.0301 7.91962C47.6507 7.71331 47.2182 7.60017 46.7723 7.58686C46.6658 7.59352 46.5593 7.60017 46.4528 7.60017H32.3306V7.57355Z" />
+        <path d="M155.803 18.9405C154.772 17.2301 155.384 15.0473 157.168 14.0623C158.951 13.0773 161.234 13.663 162.265 15.3667L167.783 24.5109C168.814 26.2212 168.202 28.4041 166.418 29.3891C164.635 30.374 162.352 29.7884 161.32 28.0847L155.803 18.9405Z" />
+        <path d="M145.801 7.57355C143.784 7.57355 142.147 6.00959 142.147 4.07961C142.147 2.14962 143.784 0.585663 145.801 0.585663H157.933C158.019 0.585663 158.099 0.585663 158.179 0.592318C159.89 0.592318 161.547 1.01825 163.004 1.78359H163.017C164.581 2.60217 165.919 3.82006 166.864 5.34408C167.809 6.86811 168.282 8.57847 168.282 10.2822C168.282 11.9859 167.809 13.6896 166.864 15.2203C165.919 16.7443 164.581 17.9622 163.017 18.7808C162.938 18.8274 162.851 18.8673 162.765 18.9006C161.294 19.626 159.637 19.9987 157.933 19.9654V19.9787H150.04C148.023 19.9787 146.386 18.4148 146.386 16.4848C146.386 14.5548 148.023 12.9908 150.04 12.9908H157.933V13.0041H158.046C158.519 13.0174 158.978 12.9243 159.39 12.7379C159.43 12.718 159.47 12.6913 159.51 12.6714C159.949 12.4385 160.329 12.099 160.588 11.6798C160.848 11.2605 160.981 10.7813 160.981 10.2955C160.981 9.80967 160.848 9.33051 160.588 8.91123C160.329 8.4853 159.949 8.14589 159.51 7.91962C159.131 7.71331 158.698 7.60017 158.252 7.58686C158.146 7.59352 158.039 7.60017 157.933 7.60017H145.801V7.57355Z" />
+        <path d="M103.847 22.1882C105.564 21.1766 107.813 21.6891 108.871 23.3329C109.929 24.9767 109.39 27.133 107.673 28.1379C106.462 28.85 105.118 29.4157 103.674 29.8017C102.316 30.1677 100.878 30.3541 99.3877 30.3474C95.022 30.3208 91.0422 28.6171 88.1805 25.8752C85.3188 23.1332 83.5352 19.3664 83.5352 15.1804C83.5352 10.9943 85.3121 7.1942 88.1805 4.44563C91.0489 1.69706 95.0153 0 99.401 0C100.852 0 102.283 0.199654 103.667 0.565686C105.085 0.945029 106.422 1.50406 107.64 2.2095C109.357 3.21443 109.903 5.35738 108.851 7.0012C107.8 8.64502 105.557 9.16412 103.84 8.15919C103.181 7.77319 102.469 7.47371 101.724 7.27406C101.012 7.08106 100.233 6.98123 99.401 6.98123C97.0385 6.98123 94.8955 7.89964 93.3515 9.37708C91.8009 10.8612 90.8425 12.9043 90.8425 15.167C90.8425 17.4298 91.8009 19.4396 93.3449 20.9171C94.9155 22.4211 97.0718 23.3529 99.4144 23.3728C100.206 23.3728 100.985 23.273 101.73 23.0733C102.456 22.8803 103.168 22.5742 103.847 22.1749" />
+        <path d="M132.703 9.39039C131.153 7.9063 129.016 6.99454 126.654 6.99454C124.291 6.99454 122.148 7.91295 120.604 9.39039C119.054 10.8745 118.095 12.9176 118.095 15.1804C118.095 17.4431 119.054 19.4862 120.604 20.9703C122.155 22.4544 124.291 23.3662 126.654 23.3662C129.016 23.3662 131.159 22.4478 132.703 20.9703C134.254 19.4862 135.212 17.4431 135.212 15.1804C135.212 12.9176 134.254 10.8678 132.703 9.39039ZM126.654 0C131.033 0 134.999 1.69706 137.874 4.44563C140.749 7.1942 142.52 10.9876 142.52 15.1804C142.52 19.3731 140.743 23.1665 137.874 25.9151C135.006 28.6637 131.04 30.3607 126.654 30.3607C122.268 30.3607 118.308 28.6637 115.433 25.9151C112.558 23.1665 110.788 19.3731 110.788 15.1804C110.788 10.9876 112.565 7.1942 115.433 4.44563C118.302 1.69706 122.268 0 126.654 0Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="client-bar">
+    <div class="client-bar-inner">
+      <div class="brand-tag">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <svg class="ac-wordmark-svg" viewBox="0 0 196 31" role="img" aria-label="ARTCORE">
+          <use href="#ac-wordmark" fill="url(#acGrad)" />
+        </svg>
+        <span>· ИТОГИ ГОДА 2026</span>
+      </div>
+
+      <div class="bar-actions">
+        <button type="button" class="ctrl-btn" id="viewModeBtn" aria-pressed="false">Режим сторис</button>
+        <button type="button" class="ctrl-btn primary" id="downloadPosterBtn">Скачать PNG 9:16</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="presentation-stage">
+    <div class="stage-meta">
+      <div>
+        <h1 class="stage-title">ARTCORE · Персональные итоги 2026 года для гостей</h1>
+        <p class="stage-sub">Казань и Царёво (7 клубов) · Формат 9:16 для Telegram Mini App / веб-ссылки</p>
+      </div>
+      <div class="stage-sub">ДЕМО-ПРИМЕР · С 2008 ГОДА</div>
+    </div>
+
+    <section class="slides-strip" id="slidesStrip" aria-label="5 связанных слайдов итогов года для ARTCORE">
+
+      <!-- SLIDE 01: COVER -->
+      <div class="slide-column active-single" data-col="0">
+        <div class="slide-col-label">
+          <span class="slide-col-num">01</span>
+          <span>Обложка</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true">
+            <div class="glow-cover-a"></div>
+            <div class="glow-cover-b"></div>
+          </div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="now"></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="club-head">
+                <div class="club-mark-wrap">
+                  <div class="club-icon" aria-hidden="true">
+                    <svg viewBox="0 0 58 50"><use href="#ac-mark" /></svg>
+                  </div>
+                  <svg class="ac-wordmark-svg sm" viewBox="0 0 196 31" role="img" aria-label="ARTCORE">
+                    <use href="#ac-wordmark" fill="#f7f5ff" />
+                  </svg>
+                </div>
+                <span class="slide-code tabular">01/05</span>
+              </div>
+            </div>
+
+            <div class="cover-center">
+              <div class="cover-eyebrow">
+                <span class="cover-eyebrow-bars" aria-hidden="true"></span>
+                <span>КОМПЫ · ЕДА · ТУСОВКА</span>
+              </div>
+              <div class="cover-hero">
+                <span class="cover-hero-year tabular">2026</span>
+                <span class="cover-hero-word">ИТОГИ</span>
+              </div>
+              <p class="cover-sub">Твой год в ARTCORE: часы в залах, ночные катки, любимая зона и топовый сетап.</p>
+            </div>
+
+            <div class="cover-foot">
+              <div class="nick-pill">
+                <div class="nick-left">
+                  <span class="nick-dot" aria-hidden="true"></span>
+                  <span class="nick-text" translate="no">timur_kzn</span>
+                </div>
+                <span class="nick-tag">PLAYER ID</span>
+              </div>
+              <div class="slide-foot-line">
+                <span>КАЗАНЬ · ЦАРЁВО</span>
+                <span class="slide-foot-accent">7 КЛУБОВ СЕТИ</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SLIDE 02: HOURS -->
+      <div class="slide-column" data-col="1">
+        <div class="slide-col-label">
+          <span class="slide-col-num">02</span>
+          <span>Часы в клубе</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true"><div class="glow-peak"></div></div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="done"></span><span class="now"></span><span></span><span></span><span></span>
+              </div>
+              <div class="club-head">
+                <div class="club-mark-wrap">
+                  <div class="club-icon" aria-hidden="true">
+                    <svg viewBox="0 0 58 50"><use href="#ac-mark" /></svg>
+                  </div>
+                  <svg class="ac-wordmark-svg sm" viewBox="0 0 196 31" role="img" aria-label="ARTCORE">
+                    <use href="#ac-wordmark" fill="#f7f5ff" />
+                  </svg>
+                </div>
+                <span class="slide-code tabular">02/05</span>
+              </div>
+            </div>
+
+            <div class="hours-main">
+              <div class="hours-hero">
+                <span class="mono" style="font-size:9px;color:var(--ink-secondary);">ВРЕМЯ ЗА МОНИТОРОМ</span>
+                <div class="hours-num tabular">448</div>
+                <div class="hours-word grad-text">ЧАСОВ</div>
+                <p class="hours-caption">18,7 полных суток в игре за 89 визитов. Выше, чем у 97% гостей ARTCORE.</p>
+              </div>
+
+              <div class="histo-box">
+                <div class="histo-head">
+                  <span>АКТИВНОСТЬ ПО СУТКАМ</span>
+                  <span class="histo-peak-tag tabular">ПИК 23:00–05:00</span>
+                </div>
+                <div class="histo-bars" id="histoBars" aria-label="Гистограмма активности по 24 часам суток"></div>
+                <div class="histo-axis tabular" aria-hidden="true">
+                  <span>00</span><span>06</span><span>12</span><span>18</span><span>23</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-foot-line">
+              <span>РЕЙТИНГ ARTCORE</span>
+              <span class="slide-foot-accent tabular">TOP 3%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SLIDE 03: TOP GAMES + MOZA SIMRACING -->
+      <div class="slide-column" data-col="2">
+        <div class="slide-col-label">
+          <span class="slide-col-num">03</span>
+          <span>Топ игр и зон</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true"><div class="glow-games"></div></div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="done"></span><span class="done"></span><span class="now"></span><span></span><span></span>
+              </div>
+              <div class="club-head">
+                <div class="club-mark-wrap">
+                  <div class="club-icon" aria-hidden="true">
+                    <svg viewBox="0 0 58 50"><use href="#ac-mark" /></svg>
+                  </div>
+                  <svg class="ac-wordmark-svg sm" viewBox="0 0 196 31" role="img" aria-label="ARTCORE">
+                    <use href="#ac-wordmark" fill="#f7f5ff" />
+                  </svg>
+                </div>
+                <span class="slide-code tabular">03/05</span>
+              </div>
+            </div>
+
+            <div class="games-main">
+              <div>
+                <span class="mono" style="font-size:9px;color:var(--accent-text);">ТОП ДИСЦИПЛИН</span>
+                <h2 class="slide-h2" style="margin-top:6px;">Твои главные игры года</h2>
+              </div>
+
+              <div class="game-cards">
+                <div class="game-card top-one">
+                  <span class="game-idx tabular">01</span>
+                  <div class="cover-slot" aria-hidden="true">
+                    <span class="cover-slot-abbr" translate="no">CS2</span>
+                    <span class="cover-slot-sub">FPS</span>
+                  </div>
+                  <div class="game-info">
+                    <div class="game-name" translate="no">Counter-Strike 2</div>
+                    <div class="game-meta tabular">55% ВРЕМЕНИ</div>
+                  </div>
+                  <div class="game-hrs">
+                    <div class="game-hrs-val tabular">248</div>
+                    <div class="game-hrs-unit">ЧАСОВ</div>
+                  </div>
+                </div>
+
+                <div class="game-card">
+                  <span class="game-idx tabular">02</span>
+                  <div class="cover-slot" aria-hidden="true">
+                    <span class="cover-slot-abbr" translate="no">D2</span>
+                    <span class="cover-slot-sub">MOBA</span>
+                  </div>
+                  <div class="game-info">
+                    <div class="game-name" translate="no">Dota 2</div>
+                    <div class="game-meta tabular">30% ВРЕМЕНИ</div>
+                  </div>
+                  <div class="game-hrs">
+                    <div class="game-hrs-val tabular">136</div>
+                    <div class="game-hrs-unit">ЧАСОВ</div>
+                  </div>
+                </div>
+
+                <div class="game-card">
+                  <span class="game-idx tabular">03</span>
+                  <div class="cover-slot" aria-hidden="true">
+                    <span class="cover-slot-abbr" translate="no">AC</span>
+                    <span class="cover-slot-sub">SIM</span>
+                  </div>
+                  <div class="game-info">
+                    <div class="game-name" translate="no">Assetto Corsa</div>
+                    <div class="game-meta tabular">MOZA СИМ · 15%</div>
+                  </div>
+                  <div class="game-hrs">
+                    <div class="game-hrs-val tabular">64</div>
+                    <div class="game-hrs-unit">ЧАСА</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-foot-line">
+              <span>ОСНОВНОЙ КЛУБ</span>
+              <span class="slide-foot-accent">МАГЕЛЛАН · 24/7</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SLIDE 04: FAVORITE SEAT WITH REAL ARTCORE HARDWARE -->
+      <div class="slide-column" data-col="3">
+        <div class="slide-col-label">
+          <span class="slide-col-num">04</span>
+          <span>Любимое место</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true">
+            <div class="glow-rig-a"></div>
+            <div class="glow-rig-b"></div>
+          </div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span><span></span>
+              </div>
+              <div class="club-head">
+                <div class="club-mark-wrap">
+                  <div class="club-icon" aria-hidden="true">
+                    <svg viewBox="0 0 58 50"><use href="#ac-mark" /></svg>
+                  </div>
+                  <svg class="ac-wordmark-svg sm" viewBox="0 0 196 31" role="img" aria-label="ARTCORE">
+                    <use href="#ac-wordmark" fill="#f7f5ff" />
+                  </svg>
+                </div>
+                <span class="slide-code tabular">04/05</span>
+              </div>
+            </div>
+
+            <div class="seat-main">
+              <div class="seat-badge-head">
+                <span class="zone-tag">UNO VIP · МАГЕЛЛАН</span>
+                <div class="seat-huge tabular" translate="no">ПК #02</div>
+                <div class="seat-spec-mono" translate="no">RTX 4090 · DELL G3223Q 4K</div>
+              </div>
+
+              <div class="rig-box" aria-hidden="true">
+                <svg class="rig-svg" viewBox="0 0 220 120" fill="none">
+                  <defs>
+                    <linearGradient id="neonAC" x1="0" y1="0" x2="220" y2="120" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ff3ec8" />
+                      <stop offset="100%" stop-color="#8445ff" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 18H20M16 14V22" stroke="rgba(255,62,200,0.6)" stroke-width="1.2" />
+                  <path d="M200 18H208M204 14V22" stroke="rgba(132,69,255,0.6)" stroke-width="1.2" />
+                  <rect x="44" y="16" width="132" height="62" rx="4" stroke="#f7f5ff" stroke-width="1.35" fill="rgba(9,6,28,0.72)" />
+                  <rect x="50" y="22" width="120" height="50" rx="2" stroke="url(#neonAC)" stroke-opacity="0.88" stroke-width="1.15" />
+                  <!-- Crosshair inside 4K monitor -->
+                  <circle cx="110" cy="47" r="10.5" stroke="url(#neonAC)" stroke-width="1.35" />
+                  <circle cx="110" cy="47" r="2.2" fill="#ff3ec8" />
+                  <path d="M110 30V39M110 55V64M93 47H102M118 47H127" stroke="url(#neonAC)" stroke-width="1.25" />
+                  <path d="M102 78L98 92H122L118 78" stroke="rgba(247,245,255,0.65)" stroke-width="1.2" />
+                  <line x1="82" y1="92" x2="138" y2="92" stroke="rgba(247,245,255,0.65)" stroke-width="1.3" stroke-linecap="round" />
+                  <line x1="18" y1="96" x2="202" y2="96" stroke="rgba(162,104,255,0.3)" stroke-width="1" />
+                  <rect x="64" y="101" width="66" height="9" rx="2" stroke="rgba(247,245,255,0.78)" stroke-width="1.15" />
+                  <rect x="142" y="100" width="14" height="11" rx="5" stroke="url(#neonAC)" stroke-width="1.35" />
+                </svg>
+              </div>
+
+              <div class="seat-facts">
+                <div class="fact-cell">
+                  <div class="fact-cell-k">МАКС. СЕССИЯ</div>
+                  <div class="fact-cell-v tabular">11 ч 45 м</div>
+                </div>
+                <div class="fact-cell">
+                  <div class="fact-cell-k">ЛЮБИМЫЙ ДЕНЬ</div>
+                  <div class="fact-cell-v">Пятница</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-foot-line">
+              <span>ЧИСТОПОЛЬСКАЯ, 36</span>
+              <span class="slide-foot-accent tabular">58 ВИЗИТОВ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- SLIDE 05: SHAREABLE POSTER -->
+      <div class="slide-column" data-col="4">
+        <div class="slide-col-label">
+          <span class="slide-col-num">05</span>
+          <span>Карточка для шеринга</span>
+        </div>
+        <article class="story-card">
+          <div class="glow-layer" aria-hidden="true">
+            <div class="glow-poster-a"></div>
+            <div class="glow-poster-b"></div>
+          </div>
+          <span class="reticle tl" aria-hidden="true"></span><span class="reticle tr" aria-hidden="true"></span>
+          <span class="reticle bl" aria-hidden="true"></span><span class="reticle br" aria-hidden="true"></span>
+
+          <div class="story-inner">
+            <div class="story-top">
+              <div class="story-bars" aria-hidden="true">
+                <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span>
+              </div>
+              <div class="club-head">
+                <span class="slide-code">ИТОГИ ГОДА 2026</span>
+                <span class="slide-code tabular">05/05</span>
+              </div>
+            </div>
+
+            <div class="poster-main">
+              <div class="poster-archetype">
+                <span class="poster-kicker">ЗВАНИЕ ГОДА</span>
+                <h2 class="poster-title">МАСТЕР<br />НОЧИ</h2>
+                <span class="poster-nick" translate="no">@timur_kzn</span>
+              </div>
+
+              <div class="ac-slashes" aria-hidden="true"></div>
+
+              <div class="poster-grid">
+                <div class="p-cell">
+                  <span class="p-val grad-text tabular">448 Ч</span>
+                  <span class="p-lbl">В ARTCORE</span>
+                </div>
+                <div class="p-cell">
+                  <span class="p-val" translate="no">CS2</span>
+                  <span class="p-lbl">ГЛАВНАЯ ИГРА</span>
+                </div>
+                <div class="p-cell">
+                  <span class="p-val tabular" translate="no">ПК #02</span>
+                  <span class="p-lbl" translate="no">RTX 4090</span>
+                </div>
+                <div class="p-cell">
+                  <span class="p-val grad-text tabular">TOP 3%</span>
+                  <span class="p-lbl">РЕЙТИНГ СЕТИ</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="poster-footer">
+              <div class="poster-club-brand">
+                <div class="club-icon" aria-hidden="true">
+                  <svg viewBox="0 0 58 50"><use href="#ac-mark" /></svg>
+                </div>
+                <svg class="ac-wordmark-svg poster" viewBox="0 0 196 31" role="img" aria-label="ARTCORE">
+                  <use href="#ac-wordmark" fill="url(#acGrad)" />
+                </svg>
+              </div>
+              <span class="poster-city">КАЗАНЬ · 7 КЛУБОВ</span>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="single-nav" id="singleNav" aria-label="Навигация по слайдам">
+      <button type="button" class="ctrl-btn" id="prevSingleBtn">Назад</button>
+      <span class="mono" style="font-size:11px;color:var(--ink-secondary);" id="singleCounter">01 / 05</span>
+      <button type="button" class="ctrl-btn primary" id="nextSingleBtn">Дальше</button>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const HOURS_24 = [
+        90, 96, 100, 94, 76, 54, 18, 9, 7, 10, 14, 17,
+        20, 24, 28, 33, 38, 44, 51, 58, 66, 74, 82, 92
+      ];
+
+      const histoBars = document.getElementById('histoBars');
+      HOURS_24.forEach((v, hr) => {
+        const bar = document.createElement('div');
+        bar.className = 'histo-bar' + ((hr >= 0 && hr <= 5) || hr === 23 ? ' night' : '');
+        bar.style.height = `${Math.max(10, v)}%`;
+        histoBars.appendChild(bar);
+      });
+
+      const slidesStrip = document.getElementById('slidesStrip');
+      const cols = Array.from(document.querySelectorAll('.slide-column'));
+      const singleNav = document.getElementById('singleNav');
+      const singleCounter = document.getElementById('singleCounter');
+      const viewModeBtn = document.getElementById('viewModeBtn');
+      const toastEl = document.getElementById('toast');
+
+      const state = {
+        singleMode: window.innerWidth <= 640,
+        singleIdx: 0
+      };
+
+      function notify(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('visible');
+        clearTimeout(notify._t);
+        notify._t = setTimeout(() => toastEl.classList.remove('visible'), 2200);
+      }
+
+      function updateView() {
+        slidesStrip.classList.toggle('single-mode', state.singleMode);
+        singleNav.classList.toggle('visible', state.singleMode);
+        viewModeBtn.setAttribute('aria-pressed', String(state.singleMode));
+        viewModeBtn.textContent = state.singleMode ? 'Все 5 в ряд' : 'Режим сторис';
+        cols.forEach((c, i) => c.classList.toggle('active-single', i === state.singleIdx));
+        singleCounter.textContent = `0${state.singleIdx + 1} / 05`;
+      }
+
+      viewModeBtn.addEventListener('click', () => {
+        state.singleMode = !state.singleMode;
+        updateView();
+      });
+
+      document.getElementById('prevSingleBtn').addEventListener('click', () => {
+        state.singleIdx = (state.singleIdx + 4) % 5;
+        updateView();
+      });
+
+      document.getElementById('nextSingleBtn').addEventListener('click', () => {
+        state.singleIdx = (state.singleIdx + 1) % 5;
+        updateView();
+      });
+
+      // Tap story card in single mode to advance
+      cols.forEach(col => {
+        col.querySelector('.story-card').addEventListener('click', (e) => {
+          if (!state.singleMode) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+          state.singleIdx = relX < 0.3 ? (state.singleIdx + 4) % 5 : (state.singleIdx + 1) % 5;
+          updateView();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!state.singleMode) return;
+        if (e.key === 'ArrowRight') { state.singleIdx = (state.singleIdx + 1) % 5; updateView(); }
+        if (e.key === 'ArrowLeft') { state.singleIdx = (state.singleIdx + 4) % 5; updateView(); }
+      });
+
+      // Export 1080x1920 ARTCORE Pink → Purple Poster PNG
+      document.getElementById('downloadPosterBtn').addEventListener('click', () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#09061c';
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Micro-grid
+        ctx.strokeStyle = 'rgba(196, 108, 255, 0.05)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= 1080; x += 72) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
+        for (let y = 0; y <= 1920; y += 72) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+
+        // Dual Pink (#ff3ec8) + Purple (#8445ff) Halos
+        const h1 = ctx.createRadialGradient(340, 780, 40, 340, 780, 580);
+        h1.addColorStop(0, 'rgba(255, 62, 200, 0.44)');
+        h1.addColorStop(1, 'rgba(9, 6, 28, 0)');
+        ctx.fillStyle = h1;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        const h2 = ctx.createRadialGradient(760, 980, 40, 760, 980, 560);
+        h2.addColorStop(0, 'rgba(132, 69, 255, 0.5)');
+        h2.addColorStop(1, 'rgba(9, 6, 28, 0)');
+        ctx.fillStyle = h2;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Corner brackets
+        const m = 64, len = 34;
+        ctx.strokeStyle = '#ff5cd2';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
+        ctx.moveTo(m, 1920 - m - len); ctx.lineTo(m, 1920 - m); ctx.lineTo(m + len, 1920 - m);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#9d6aff';
+        ctx.beginPath();
+        ctx.moveTo(1080 - m - len, m); ctx.lineTo(1080 - m, m); ctx.lineTo(1080 - m, m + len);
+        ctx.moveTo(1080 - m - len, 1920 - m); ctx.lineTo(1080 - m, 1920 - m); ctx.lineTo(1080 - m, 1920 - m - len);
+        ctx.stroke();
+
+        ctx.fillStyle = '#786d99';
+        ctx.font = '500 28px "JetBrains Mono", monospace';
+        ctx.fillText('ИТОГИ ГОДА 2026', 96, 152);
+        ctx.textAlign = 'right';
+        ctx.fillText('05/05', 984, 152);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ff70d8';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText('ЗВАНИЕ ГОДА', 540, 464);
+
+        ctx.fillStyle = '#f7f5ff';
+        ctx.font = '900 126px "Inter Tight", sans-serif';
+        ctx.fillText('МАСТЕР', 540, 600);
+        ctx.fillText('НОЧИ', 540, 722);
+
+        ctx.fillStyle = '#b7add4';
+        ctx.font = '500 36px "JetBrains Mono", monospace';
+        ctx.fillText('@timur_kzn', 540, 800);
+
+        // Diagonal slash bar (Pink → Purple)
+        const sx = 96, sy = 858, sw = 888, sh = 16;
+        const slashGrad = ctx.createLinearGradient(sx, sy, sx + sw, sy);
+        slashGrad.addColorStop(0, '#ff3ec8');
+        slashGrad.addColorStop(0.55, '#c03fff');
+        slashGrad.addColorStop(1, '#8445ff');
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx, sy, sw, sh);
+        ctx.clip();
+        ctx.fillStyle = slashGrad;
+        for (let x = sx - 24; x < sx + sw + 24; x += 28) {
+          ctx.beginPath();
+          ctx.moveTo(x, sy + sh);
+          ctx.lineTo(x + 12, sy);
+          ctx.lineTo(x + 26, sy);
+          ctx.lineTo(x + 14, sy + sh);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 2x2 Stat Grid
+        const gx = 96, gy = 928, gw = 888, gh = 540;
+        ctx.fillStyle = 'rgba(14, 8, 38, 0.84)';
+        ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 32); ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 62, 200, 0.36)'; ctx.lineWidth = 2.5; ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(162, 104, 255, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(gx + gw / 2, gy); ctx.lineTo(gx + gw / 2, gy + gh);
+        ctx.moveTo(gx, gy + gh / 2); ctx.lineTo(gx + gw, gy + gh / 2);
+        ctx.stroke();
+
+        const gradAccent = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+        gradAccent.addColorStop(0, '#ff70d8');
+        gradAccent.addColorStop(1, '#a578ff');
+
+        const cells = [
+          ['448 Ч', 'В ARTCORE', true],
+          ['CS2', 'ГЛАВНАЯ ИГРА', false],
+          ['ПК #02', 'RTX 4090', false],
+          ['TOP 3%', 'РЕЙТИНГ СЕТИ', true]
+        ];
+        ctx.textAlign = 'left';
+        cells.forEach(([val, lbl, isAcc], idx) => {
+          const x = gx + 54 + (idx % 2) * (gw / 2);
+          const y = gy + 138 + Math.floor(idx / 2) * (gh / 2);
+          ctx.fillStyle = isAcc ? gradAccent : '#f7f5ff';
+          ctx.font = '800 84px "Inter Tight", sans-serif';
+          ctx.fillText(val, x, y);
+          ctx.fillStyle = '#b7add4';
+          ctx.font = '500 26px "JetBrains Mono", monospace';
+          ctx.fillText(lbl, x, y + 54);
+        });
+
+        // Footer divider
+        ctx.strokeStyle = 'rgba(162, 104, 255, 0.3)';
+        ctx.beginPath(); ctx.moveTo(96, 1736); ctx.lineTo(984, 1736); ctx.stroke();
+
+        // Branded ARTCORE chamfered badge with authentic "A" mark
+        const fx = 96, fy = 1768, fs = 60;
+        const badgeGrad = ctx.createLinearGradient(fx, fy, fx + fs, fy + fs);
+        badgeGrad.addColorStop(0, '#ff3ec8');
+        badgeGrad.addColorStop(1, '#8445ff');
+        ctx.fillStyle = badgeGrad;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(fx + fs - 12, fy);
+        ctx.lineTo(fx + fs, fy + 12);
+        ctx.lineTo(fx + fs, fy + fs);
+        ctx.lineTo(fx + 12, fy + fs);
+        ctx.lineTo(fx, fy + fs - 12);
+        ctx.closePath();
+        ctx.fill();
+
+        // Draw ARTCORE "A" mark inside badge
+        ctx.save();
+        ctx.translate(fx + 11, fy + 14);
+        ctx.scale(0.655, 0.655);
+        ctx.fillStyle = 'rgba(255,255,255,0.68)';
+        ctx.fill(new Path2D('M57.0833 40.5778L34.4635 3.08023C33.9353 2.17004 33.1375 1.37222 32.1262 0.810376C29.1259 -0.852686 25.2717 0.124925 23.5299 3.00157L5.38232 33.0828H19.9004L28.9686 18.0478L46.206 46.612C47.9477 49.4887 51.7908 50.4663 54.791 48.8032C57.7913 47.1402 58.8251 43.4545 57.0833 40.5778Z'));
+        ctx.fill(new Path2D('M6.30391 37.5663C2.82046 37.5663 0 40.2632 0 43.5893C0 46.9155 2.82046 49.6235 6.30391 49.6235H42.8688L35.4637 37.5663H6.30391Z'));
+        ctx.fillStyle = '#ffffff';
+        ctx.fill(new Path2D('M29.0362 18.3639L23.5975 3.31764C25.3393 0.440996 29.1823 -0.536616 32.1825 1.12645C33.1939 1.68829 33.9804 2.47488 34.5198 3.3963L57.1509 40.8939C58.8927 43.7705 57.8701 47.445 54.8586 49.1193C51.8584 50.7824 48.0041 49.8047 46.2736 46.9281L29.0362 18.3639Z'));
+        ctx.restore();
+
+        // Draw authentic ARTCORE vector wordmark filled with pink → purple gradient
+        const wx = 178, wy = 1781, ws = 1.24;
+        const wmGrad = ctx.createLinearGradient(wx, wy, wx + 196 * ws, wy);
+        wmGrad.addColorStop(0, '#ff3ec8');
+        wmGrad.addColorStop(0.55, '#c340ff');
+        wmGrad.addColorStop(1, '#8445ff');
+        ctx.save();
+        ctx.translate(wx, wy);
+        ctx.scale(ws, ws);
+        ctx.fillStyle = wmGrad;
+        const wmPaths = [
+          'M33.8081 24.5109L20.4113 2.30268C20.0985 1.76362 19.626 1.2911 19.027 0.958344C17.2501 -0.0266154 14.9674 0.552381 13.9358 2.25609L3.18781 20.0719H11.7862L17.1569 11.1673L27.3659 28.0847C28.3974 29.7884 30.6735 30.3674 32.4504 29.3824C34.2273 28.3975 34.8396 26.2146 33.8081 24.5109Z',
+          'M3.73353 22.7273C1.67044 22.7273 0 24.3245 0 26.2944C0 28.2643 1.67044 29.8682 3.73353 29.8682H25.3893L21.0036 22.7273H3.73353Z',
+          'M17.1969 11.3545L13.9758 2.44323C15.0073 0.739515 17.2834 0.160518 19.0603 1.14548C19.6593 1.47823 20.1251 1.94409 20.4446 2.48981L33.848 24.698C34.8795 26.4017 34.2739 28.5779 32.4904 29.5695C30.7134 30.5545 28.4307 29.9755 27.4058 28.2718L17.1969 11.3545Z',
+          'M61.4202 7.64675C59.3571 7.64675 57.6867 6.04952 57.6867 4.07295C57.6867 2.09637 59.3571 0.505798 61.4202 0.505798H80.4273C82.4904 0.505798 84.1608 2.10303 84.1608 4.07295C84.1608 6.04287 82.4904 7.64675 80.4273 7.64675H61.4202Z',
+          'M67.1902 4.0796C67.1902 2.10968 68.8606 0.512451 70.9237 0.512451C72.9868 0.512451 74.6573 2.10968 74.6573 4.0796V26.3011C74.6573 28.271 72.9868 29.8749 70.9237 29.8749C68.8606 29.8749 67.1902 28.2777 67.1902 26.3011V4.0796Z',
+          'M177.066 7.64675C175.003 7.64675 173.333 6.04952 173.333 4.07295C173.333 2.09637 175.003 0.505798 177.066 0.505798H192.087C194.15 0.505798 195.821 2.10303 195.821 4.07295C195.821 6.04287 194.15 7.64675 192.087 7.64675H177.066Z',
+          'M177.066 29.8682C175.003 29.8682 173.333 28.271 173.333 26.2944C173.333 24.3178 175.003 22.7273 177.066 22.7273H192.087C194.15 22.7273 195.821 24.3245 195.821 26.2944C195.821 28.2643 194.15 29.8682 192.087 29.8682H177.066Z',
+          'M177.066 18.7608C175.003 18.7608 173.333 17.1636 173.333 15.187C173.333 13.2105 175.003 11.6132 177.066 11.6132H192.087C194.15 11.6132 195.821 13.2105 195.821 15.187C195.821 17.1636 194.15 18.7608 192.087 18.7608H177.066Z',
+          'M173.333 4.0796C173.333 2.10968 175.003 0.512451 177.066 0.512451C179.13 0.512451 180.8 2.10968 180.8 4.0796V26.3011C180.8 28.271 179.13 29.8749 177.066 29.8749C175.003 29.8749 173.333 28.2777 173.333 26.3011V4.0796Z',
+          'M44.3232 18.9405C43.2916 17.2301 43.9039 15.0473 45.6875 14.0623C47.4711 13.0773 49.7538 13.663 50.7853 15.3667L56.3024 24.5109C57.334 26.2212 56.7217 28.4041 54.9381 29.3891C53.1545 30.374 50.8718 29.7884 49.8403 28.0847L44.3232 18.9405Z',
+          'M32.3306 7.57355C30.3141 7.57355 28.677 6.00959 28.677 4.07961C28.677 2.14962 30.3141 0.585663 32.3306 0.585663H46.4528C46.5393 0.585663 46.6192 0.585663 46.6991 0.592318C48.4094 0.592318 50.0666 1.01825 51.524 1.78359H51.5373C53.1013 2.60217 54.439 3.82006 55.384 5.34408C56.329 6.86811 56.8015 8.57847 56.8015 10.2822C56.8015 11.9859 56.329 13.6896 55.384 15.2203C54.439 16.7443 53.1013 17.9622 51.5373 18.7808C51.4575 18.8274 51.371 18.8673 51.2844 18.9006C49.8137 19.626 48.1565 19.9987 46.4528 19.9654V19.9787H38.5598C36.5433 19.9787 34.9062 18.4148 34.9062 16.4848C34.9062 14.5548 36.5433 12.9908 38.5598 12.9908H46.4528V13.0041H46.566C47.0385 13.0174 47.4977 12.9243 47.9103 12.7379C47.9502 12.718 47.9902 12.6913 48.0301 12.6714C48.4693 12.4385 48.842 12.099 49.1082 11.6798C49.3678 11.2605 49.5009 10.7813 49.5009 10.2955C49.5009 9.80967 49.3678 9.33051 49.1082 8.91123C48.8487 8.4853 48.4693 8.14589 48.0301 7.91962C47.6507 7.71331 47.2182 7.60017 46.7723 7.58686C46.6658 7.59352 46.5593 7.60017 46.4528 7.60017H32.3306V7.57355Z',
+          'M155.803 18.9405C154.772 17.2301 155.384 15.0473 157.168 14.0623C158.951 13.0773 161.234 13.663 162.265 15.3667L167.783 24.5109C168.814 26.2212 168.202 28.4041 166.418 29.3891C164.635 30.374 162.352 29.7884 161.32 28.0847L155.803 18.9405Z',
+          'M145.801 7.57355C143.784 7.57355 142.147 6.00959 142.147 4.07961C142.147 2.14962 143.784 0.585663 145.801 0.585663H157.933C158.019 0.585663 158.099 0.585663 158.179 0.592318C159.89 0.592318 161.547 1.01825 163.004 1.78359H163.017C164.581 2.60217 165.919 3.82006 166.864 5.34408C167.809 6.86811 168.282 8.57847 168.282 10.2822C168.282 11.9859 167.809 13.6896 166.864 15.2203C165.919 16.7443 164.581 17.9622 163.017 18.7808C162.938 18.8274 162.851 18.8673 162.765 18.9006C161.294 19.626 159.637 19.9987 157.933 19.9654V19.9787H150.04C148.023 19.9787 146.386 18.4148 146.386 16.4848C146.386 14.5548 148.023 12.9908 150.04 12.9908H157.933V13.0041H158.046C158.519 13.0174 158.978 12.9243 159.39 12.7379C159.43 12.718 159.47 12.6913 159.51 12.6714C159.949 12.4385 160.329 12.099 160.588 11.6798C160.848 11.2605 160.981 10.7813 160.981 10.2955C160.981 9.80967 160.848 9.33051 160.588 8.91123C160.329 8.4853 159.949 8.14589 159.51 7.91962C159.131 7.71331 158.698 7.60017 158.252 7.58686C158.146 7.59352 158.039 7.60017 157.933 7.60017H145.801V7.57355Z',
+          'M103.847 22.1882C105.564 21.1766 107.813 21.6891 108.871 23.3329C109.929 24.9767 109.39 27.133 107.673 28.1379C106.462 28.85 105.118 29.4157 103.674 29.8017C102.316 30.1677 100.878 30.3541 99.3877 30.3474C95.022 30.3208 91.0422 28.6171 88.1805 25.8752C85.3188 23.1332 83.5352 19.3664 83.5352 15.1804C83.5352 10.9943 85.3121 7.1942 88.1805 4.44563C91.0489 1.69706 95.0153 0 99.401 0C100.852 0 102.283 0.199654 103.667 0.565686C105.085 0.945029 106.422 1.50406 107.64 2.2095C109.357 3.21443 109.903 5.35738 108.851 7.0012C107.8 8.64502 105.557 9.16412 103.84 8.15919C103.181 7.77319 102.469 7.47371 101.724 7.27406C101.012 7.08106 100.233 6.98123 99.401 6.98123C97.0385 6.98123 94.8955 7.89964 93.3515 9.37708C91.8009 10.8612 90.8425 12.9043 90.8425 15.167C90.8425 17.4298 91.8009 19.4396 93.3449 20.9171C94.9155 22.4211 97.0718 23.3529 99.4144 23.3728C100.206 23.3728 100.985 23.273 101.73 23.0733C102.456 22.8803 103.168 22.5742 103.847 22.1749',
+          'M132.703 9.39039C131.153 7.9063 129.016 6.99454 126.654 6.99454C124.291 6.99454 122.148 7.91295 120.604 9.39039C119.054 10.8745 118.095 12.9176 118.095 15.1804C118.095 17.4431 119.054 19.4862 120.604 20.9703C122.155 22.4544 124.291 23.3662 126.654 23.3662C129.016 23.3662 131.159 22.4478 132.703 20.9703C134.254 19.4862 135.212 17.4431 135.212 15.1804C135.212 12.9176 134.254 10.8678 132.703 9.39039ZM126.654 0C131.033 0 134.999 1.69706 137.874 4.44563C140.749 7.1942 142.52 10.9876 142.52 15.1804C142.52 19.3731 140.743 23.1665 137.874 25.9151C135.006 28.6637 131.04 30.3607 126.654 30.3607C122.268 30.3607 118.308 28.6637 115.433 25.9151C112.558 23.1665 110.788 19.3731 110.788 15.1804C110.788 10.9876 112.565 7.1942 115.433 4.44563C118.302 1.69706 122.268 0 126.654 0Z'
+        ];
+        wmPaths.forEach(d => ctx.fill(new Path2D(d)));
+        ctx.restore();
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#786d99';
+        ctx.font = '500 28px "JetBrains Mono", monospace';
+        ctx.fillText('КАЗАНЬ · 7 КЛУБОВ', 984, 1810);
+
+        const a = document.createElement('a');
+        a.download = 'itogi-2026-artcore.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        notify('Постер ARTCORE (1080×1920) сохранён');
+      });
+
+      updateView();
+    })();
+  </script>
+</body>
+</html>
